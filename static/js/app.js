@@ -54,3 +54,32 @@ document.addEventListener("click", function (event) {
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) d.close();
   }
 });
+
+
+// Responsive navigation: one menu for both signed-in and signed-out visitors.
+(function () {
+  const toggle = document.querySelector("[data-mobile-menu-toggle]");
+  const menu = document.getElementById("cinemago-mobile-navigation");
+  if (!toggle || !menu) return;
+  const closeMenu = () => {
+    toggle.setAttribute("aria-expanded", "false");
+    menu.classList.remove("mobile-menu-open");
+  };
+  toggle.addEventListener("click", () => {
+    const opening = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(opening));
+    menu.classList.toggle("mobile-menu-open", opening);
+  });
+  menu.addEventListener("click", event => {
+    if (event.target.closest("a")) closeMenu();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+  });
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".site-header")) closeMenu();
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900) closeMenu();
+  });
+})();

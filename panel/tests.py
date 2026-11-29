@@ -16,6 +16,9 @@ class PanelPermissionsTests(TestCase):
         cls.staff_user = user_model.objects.create_user(
             "staff", password="pass12345", is_staff=True
         )
+        cls.superuser = user_model.objects.create_superuser(
+            "admin", "admin@example.com", "pass12345"
+        )
         cls.genre = Genre.objects.create(name_en="Drama", name_ru="Драма")
         cls.movie = Movie.objects.create(
             title_en="Film", title_ru="Фильм", description_en="Description",
@@ -85,7 +88,7 @@ class PanelPermissionsTests(TestCase):
         }[key]
         return getattr(obj, field)
 
-    def test_all_panel_pages_require_staff(self):
+    def test_all_panel_pages_require_superuser(self):
         urls = [reverse("panel")]
         for key in ("movies", "cinemas", "halls", "showtimes", "genres"):
             urls.extend((reverse("panel_list", args=[key]), reverse("panel_create", args=[key])))
@@ -107,11 +110,16 @@ class PanelPermissionsTests(TestCase):
 
         self.client.force_login(self.staff_user)
         for url in urls:
-            with self.subTest(url=url, role="staff"):
+            with self.subTest(url=url, role="staff_not_superuser"):
+                self.assertEqual(self.client.get(url).status_code, 403)
+
+        self.client.force_login(self.superuser)
+        for url in urls:
+            with self.subTest(url=url, role="superuser"):
                 self.assertEqual(self.client.get(url).status_code, 200)
 
     def test_anonymous_and_regular_post_requests_cannot_change_catalogue(self):
-        for role in (None, self.regular_user):
+        for role in (None, self.regular_user, self.staff_user):
             self.client.logout()
             if role:
                 self.client.force_login(role)
@@ -134,8 +142,8 @@ class PanelPermissionsTests(TestCase):
                     obj.refresh_from_db()
                     self.assertEqual(self.identifying_value(key, obj), original_value)
 
-    def test_staff_can_create_edit_and_delete_catalogue_items(self):
-        self.client.force_login(self.staff_user)
+    def test_superuser_can_create_edit_and_delete_catalogue_items(self):
+        self.client.force_login(self.superuser)
         for key, model, obj in self.targets():
             with self.subTest(section=key):
                 original_count = model.objects.count()

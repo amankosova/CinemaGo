@@ -38,12 +38,32 @@ class BookingTests(TestCase):
         self.assertEqual(Ticket.objects.filter(status=Ticket.PENDING).count(),2)
 
     def test_cancel_frees_the_seat(self):
-        self.hold(self.alice,self.seats[0]);order=Reservation.objects.get()
+        # Unpaid holds are cancelled through ticket_cancel; no payment first.
+        self.hold(self.alice, self.seats[0])
+        order = Reservation.objects.get()
+        ticket = Ticket.objects.get()
+        self.assertEqual(ticket.status, Ticket.PENDING)
+        self.assertEqual(self.client.post(reverse('ticket_cancel', args=[ticket.pk])).status_code, 302)
+        ticket.refresh_from_db()
+        order.refresh_from_db()
+        self.assertEqual(ticket.status, Ticket.CANCELLED)
+        self.assertEqual(order.status, 'cancelled')
+
+        self.hold(self.bob, self.seats[0])
+        self.assertEqual(Ticket.objects.filter(status=Ticket.PENDING).count(), 1)
+
+    def test_paid_ticket_refund_frees_seat(self):
+        self.hold(self.alice, self.seats[0])
+        order = Reservation.objects.get()
         self.pay(order)
-        ticket=Ticket.objects.get()
-        self.client.post(reverse('ticket_cancel',args=[ticket.pk]))
-        self.hold(self.bob,self.seats[0])
-        self.assertEqual(Ticket.objects.filter(status=Ticket.PENDING).count(),1)
+        ticket = Ticket.objects.get()
+        self.assertEqual(ticket.status, Ticket.BOOKED)
+        self.assertEqual(self.client.post(reverse('ticket_refund', args=[ticket.pk])).status_code, 302)
+        ticket.refresh_from_db()
+        self.assertEqual(ticket.status, Ticket.REFUNDED)
+
+        self.hold(self.bob, self.seats[0])
+        self.assertEqual(Ticket.objects.filter(status=Ticket.PENDING).count(), 1)
 
     def test_timer_expiration_releases_seats(self):
         self.hold(self.alice,self.seats[0]); order=Reservation.objects.get()
@@ -102,10 +122,16 @@ class BookingTests(TestCase):
         self.assertEqual(self.client.get(reverse('ticket_qr',args=[ticket.pk])).status_code,404)
 
     def test_cancelled_ticket_qr_is_not_available(self):
-        self.hold(self.alice,self.seats[0]); order=Reservation.objects.get()
-        self.pay(order); ticket=Ticket.objects.get()
-        self.client.post(reverse('ticket_cancel',args=[ticket.pk]))
-        self.assertEqual(self.client.get(reverse('ticket_qr',args=[ticket.pk])).status_code,404)
+        # QR becomes available only after payment, then unavailable after refund.
+        self.hold(self.alice, self.seats[0])
+        order = Reservation.objects.get()
+        self.pay(order)
+        ticket = Ticket.objects.get()
+        self.assertEqual(self.client.get(reverse('ticket_qr', args=[ticket.pk])).status_code, 200)
+        self.client.post(reverse('ticket_refund', args=[ticket.pk]))
+        ticket.refresh_from_db()
+        self.assertEqual(ticket.status, Ticket.REFUNDED)
+        self.assertEqual(self.client.get(reverse('ticket_qr', args=[ticket.pk])).status_code, 404)
 
 
 
