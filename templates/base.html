@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %}CinemaGo</title>
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261113-4">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261129-mobile-1">
 </head>
 <body>
 <header class="site-header"><div class="container header-row">
   <a class="brand" href="{% url 'home' %}" aria-label="CinemaGo - {% trans 'Home' %}"><span class="brand-a">Cinema</span><span class="brand-b">Go</span></a>
+  <button class="mobile-nav-toggle" type="button" aria-controls="cinemago-mobile-navigation" aria-expanded="false" aria-label="{% if LANGUAGE_CODE == 'ru' %}Открыть меню{% elif LANGUAGE_CODE == 'kk' %}Мәзірді ашу{% else %}Open menu{% endif %}" data-mobile-menu-toggle>
+    <span class="mobile-nav-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+  <div class="header-content" id="cinemago-mobile-navigation">
   <nav class="main-nav" aria-label="{% trans 'Main navigation' %}">
     <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">{% trans 'Home' %}</a>
     <a href="{% url 'movie_list' %}" class="{% if request.resolver_match.url_name == 'movie_list' %}active{% endif %}">{% trans 'Movies' %}</a>
@@ -47,6 +51,7 @@
       <a class="btn btn-small" href="{% url 'register' %}">{% trans 'Sign up' %}</a>
     {% endif %}
     </div>
+  </div>
   </div>
 </div></header>
 {% if messages %}<div class="toasts" role="status">{% for message in messages %}<div class="toast {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
