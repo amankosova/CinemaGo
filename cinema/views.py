@@ -3,7 +3,7 @@ from datetime import timedelta
 from io import BytesIO
 import base64
 import uuid
-
+from django.utils.translation import get_language
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
@@ -42,41 +42,113 @@ def home(request):
 
 
 def movie_list(request):
-    # All filters are read-only. They do not change records in SQLite.
-    movies = Movie.objects.select_related('genre').prefetch_related('genres').all()
+    movies = Movie.objects.select_related(
+        'genre'
+    ).prefetch_related('genres').all()
+
     query = request.GET.get('q', '').strip()
     genre_id = request.GET.get('genre', '').strip()
     cinema_id = request.GET.get('cinema', '').strip()
     sort = request.GET.get('sort', 'title_asc').strip()
 
+    cinemas = Cinema.objects.all().order_by('name')
+    cinema_cards = []
+
     if query:
-        movies = movies.filter(Q(title_ru__icontains=query) | Q(title_en__icontains=query) | Q(title_kk__icontains=query))
-    if cinema_id.isdecimal():
-        movies = movies.filter(showtimes__hall__cinema_id=int(cinema_id)).distinct()
-    else:
-        cinema_id = ''
+        search = query.casefold()
+
+        movie_ids = [
+            movie.pk for movie in movies
+            if any(
+                search in (title or '').casefold()
+                for title in (
+                    movie.title_ru,
+                    movie.title_en,
+                    movie.title_kk
+                )
+            )
+        ]
+
+        movies = movies.filter(pk__in=movie_ids)
+
+        cinema_aliases = {
+            'kinopark': ['кинопарк'],
+            'kinoforum': ['кинофорум'],
+            'cinemax': ['синемакс', 'кинемакс'],
+            'lumiera': ['люмьера', 'лумьера'],
+            'halyk': ['халык', 'халық'],
+            'imax': ['аймакс', 'имакс'],
+        }
+
+        for cinema in cinemas:
+            cinema_name = cinema.name.casefold()
+            searchable_names = [cinema_name]
+
+            for name, aliases in cinema_aliases.items():
+                if name in cinema_name:
+                    searchable_names.extend(aliases)
+
+            if any(search in name for name in searchable_names):
+                key = cinema.name.lower()
+
+                photo = next(
+                    (
+                        record
+                        for name, record in CINEMA_PHOTOS.items()
+                        if name in key
+                    ),
+                    None
+                )
+
+                cinema_cards.append({
+                    'cinema': cinema,
+                    'photo': photo,
+                })
+
     if genre_id.isdecimal():
-        movies = movies.filter(Q(genres__id=int(genre_id)) | Q(genre_id=int(genre_id))).distinct()
+        movies = movies.filter(
+            Q(genres__id=int(genre_id)) |
+            Q(genre_id=int(genre_id))
+        ).distinct()
     else:
         genre_id = ''
 
+    if cinema_id.isdecimal():
+        movies = movies.filter(
+            showtimes__hall__cinema_id=int(cinema_id)
+        ).distinct()
+    else:
+        cinema_id = ''
+
+    language = get_language() or 'ru'
+
+    title_field = {
+        'kk': 'title_kk',
+        'ru': 'title_ru',
+        'en': 'title_en',
+    }.get(language, 'title_ru')
+
     sort_options = {
-        'title_asc': ('title_ru', 'pk'),
-        'title_desc': ('-title_ru', 'pk'),
-        'year_new': ('-year', 'title_ru'),
-        'year_old': ('year', 'title_ru'),
-        'duration_short': ('duration', 'title_ru'),
-        'duration_long': ('-duration', 'title_ru'),
+        'title_asc': (title_field, 'pk'),
+        'title_desc': (f'-{title_field}', 'pk'),
+        'year_new': ('-year', title_field),
+        'year_old': ('year', title_field),
+        'duration_short': ('duration', title_field),
+        'duration_long': ('-duration', title_field),
     }
+
     if sort not in sort_options:
         sort = 'title_asc'
+
     movies = movies.order_by(*sort_options[sort])
+
     return render(request, 'cinema/movie_list.html', {
         'movies': movies,
         'genres': Genre.objects.all().order_by('name_ru'),
-        'cinemas': Cinema.objects.all().order_by('name'),
-        'selected_cinema': cinema_id,
+        'cinemas': cinemas,
+        'cinema_cards': cinema_cards,
         'selected_genre': genre_id,
+        'selected_cinema': cinema_id,
         'selected_sort': sort,
         'search_query': query,
     })
