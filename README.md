@@ -12,17 +12,21 @@
 
 | Student ID | GitHub username | My contribution |
 |---|---|---|
-| 24B031930 | auylyua | Data & Database |
-| 25B031280 | zhumabayymagzhan | Testing, Analytics & Integration |
-| 25B031148 | nazerke18 | Application & Development |
-| 24B031643 | amankosova | Systems Analysis & Requirements |
-| 24B031842 | kenzy-b | Architecture & Security |
+| 24B031930 | auylyua | Database management, cinema and showtime integration, localization, trailers and mobile interface. |
+| 25B031280 | zhumabayymagzhan | Automated testing, system integration, security validation and deployment. |
+| 25B031148 | nazerke18 | Movie catalogue, booking, demo payment, QR tickets, cancellation, profile editing and password management. |
+| 24B031643 | amankosova | Functional requirements, business rules, acceptance criteria, diagrams, database documentation, profile design, 2GIS integration, multi-entity search and frontend testing. |
+| 24B031842 | kenzy-b | System architecture, authentication, authorization, administrator permissions and security testing. |
 
 ## Project Overview
 
 CinemaGo is a web-based movie ticket booking system. It allows users to browse movies, search for films, select cinemas and showtimes, choose seats, and book tickets online.
 
 The system also provides user account management, demo payments, QR tickets, booking cancellation, and an administration panel.
+
+## Live Demo
+
+https://cinemago.pythonanywhere.com/
 
 ## Technologies
 
@@ -55,12 +59,10 @@ The system also provides user account management, demo payments, QR tickets, boo
 
 | Component | Status | Description |
 |---|---|---|
-| 5+ functions | Implemented | Authentication, booking, payment, QR tickets, profile management and cancellation |
-| Multi-language | Implemented | English, Russian and Kazakh |
-| Search | Implemented | Movie search and catalogue filtering |
-| Admin panel | Implemented | Management of movies, cinemas, halls, genres and showtimes |
-
-## User Roles
+| 5+ functions | Implemented | Authentication, booking, payment, QR tickets, profile management and cancellation. |
+| Multi-language | Implemented with minor limitations | English, Russian and Kazakh. Some checkout texts require additional translation. |
+| Search | Implemented | Search by movie title and cinema name, genre and cinema filtering, and sorting. |
+| Admin panel | Implemented | Create, read, update and delete movies, cinemas, halls, genres and showtimes. |
 
 ### Guest
 
@@ -180,7 +182,7 @@ Passwords, API keys and private credentials must not be committed to the reposit
 
 ## Testing
 
-Run all automated tests:
+Run Django automated tests:
 
 ```powershell
 python manage.py test
@@ -192,13 +194,30 @@ Run account-related tests:
 python manage.py test accounts
 ```
 
-Latest account test results:
+Run frontend tests:
 
-- Total tests: 18
-- Passed: 18
-- Failed: 0
-- Execution time: 13.742 seconds
-- System issues: 0
+```powershell
+python -m playwright install chromium
+pytest tests/test_frontend.py -q
+```
+
+### Recorded Test Results
+
+| Test | Passed | Failed | Execution time |
+|---|---|---|---|
+| Django automated tests | 57 | 0 | 57.488 seconds |
+| Account-related tests | 18 | 0 | 13.742 seconds |
+| Playwright frontend tests | 15 | 0 | 19.24 seconds |
+
+Account-related tests are reported separately and are not added to the total Django test count.
+
+### Bug Fix
+
+During frontend testing, the movie preview overlay blocked poster clicks. The CSS was corrected using `pointer-events: none`.
+
+After the fix, all 15 frontend tests passed.
+
+[Bug fix commit](https://github.com/amankosova/CinemaGo/commit/085830f)
 
 ## Demo Data and Limitations
 
@@ -212,7 +231,11 @@ The application is designed for classroom demonstration and is not intended for 
 
 ## AI Usage
 
-AI tools were used to assist with development, debugging, documentation and testing. Generated suggestions were reviewed and adapted to the project requirements.
+AI tools were used to assist with software development, system analysis, documentation, debugging and automated testing.
+
+The team reviewed AI-generated suggestions, adapted them to the project requirements, corrected errors and verified functionality through manual and automated testing.
+
+Detailed information about AI tools, their purposes and verification is available in [AI_USAGE.md](AI_USAGE.md).
 
 ## Repository
 
