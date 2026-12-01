@@ -7,15 +7,19 @@
 <div class="container">
   <div class="auth-wrap">
     <h1>{% trans "Welcome back" %}</h1>
+
     <form method="post">
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ next }}">
+
       {% if login_error %}
         <div class="login-error" role="alert">{{ login_error }}</div>
       {% endif %}
+
       {% if lock_seconds %}
         <p class="muted" id="login-lock-countdown" data-seconds="{{ lock_seconds }}" aria-live="polite"></p>
       {% endif %}
+
       {% for field in form %}
         <div class="field">
           <label for="{{ field.id_for_label }}">{{ field.label }}</label>
@@ -23,8 +27,24 @@
           {{ field.errors }}
         </div>
       {% endfor %}
-      <button class="btn" type="submit" {% if lock_seconds %}disabled{% endif %}>{% trans "Log in" %}</button>
+
+      <button class="btn" type="submit" {% if lock_seconds %}disabled{% endif %}>
+        {% trans "Log in" %}
+      </button>
     </form>
+
+    <p class="muted" style="margin-top: 15px;">
+      <a href="{% url 'password_reset' %}">
+        {% if LANGUAGE_CODE == "ru" %}
+          Забыли пароль?
+        {% elif LANGUAGE_CODE == "kk" %}
+          Құпиясөзді ұмыттыңыз ба?
+        {% else %}
+          Forgot Password?
+        {% endif %}
+      </a>
+    </p>
+
     <script>
       (() => {
         const label = document.getElementById('login-lock-countdown');
@@ -41,7 +61,12 @@
         update();
       })();
     </script>
-    <p class="muted" style="margin-top: 18px;">{% trans "New here?" %} <a href="{% url 'register' %}">{% trans "Create an account" %}</a></p>
+
+    <p class="muted" style="margin-top: 18px;">
+      {% trans "New here?" %}
+      <a href="{% url 'register' %}">{% trans "Create an account" %}</a>
+    </p>
+
   </div>
 </div>
 {% endblock %}
