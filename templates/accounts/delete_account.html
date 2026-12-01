@@ -42,7 +42,13 @@
       </p>
     {% endif %}
 
-    <form method="post">
+{% if LANGUAGE_CODE == "ru" %}
+<form method="post" onsubmit="return confirm('Вы точно хотите удалить аккаунт?');">
+{% elif LANGUAGE_CODE == "kk" %}
+<form method="post" onsubmit="return confirm('Аккаунтыңызды өшіргіңіз келетініне сенімдісіз бе?');">
+{% else %}
+<form method="post" onsubmit="return confirm('Are you sure you want to delete your account?');">
+{% endif %}
       {% csrf_token %}
       {{ form.as_p }}
 
