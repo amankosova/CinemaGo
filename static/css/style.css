@@ -841,3 +841,11 @@ main, .hero-grid > *, .booking-layout > *, .checkout-layout > *,
   /* Mobile users open the film detail via the poster: no hover-only popups. */
   .poster-grid .movie-card .movie-preview { display:none !important; }
 }
+/* Prevent movie previews from blocking poster clicks. */
+.poster-grid .movie-card .movie-preview {
+    pointer-events: none;
+}
+
+.poster-grid .movie-card::after {
+    pointer-events: none;
+}
