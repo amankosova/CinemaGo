@@ -185,7 +185,7 @@ def test_tc03_catalogue_lists_all_movies(page):
 
 def test_tc04_search_by_title(page):
     page.goto("/movies/")
-    page.get_by_label("Search movies").fill("Dune")
+    page.get_by_label("Search").fill("Dune")
     apply_filters(page)
     expect(page).to_have_url(re.compile(r"q=Dune"))
     expect(cards(page)).to_have_count(1)
@@ -231,22 +231,23 @@ def test_tc06_sort_by_duration(page):
 
 def test_tc07_reset_clears_filters(page):
     page.goto("/movies/")
-    page.get_by_label("Search movies").fill("Dune")
+    page.get_by_label("Search").fill("Dune")
     apply_filters(page)
     expect(cards(page)).to_have_count(1)
     page.get_by_role("link", name="Reset").click()
     expect(page).to_have_url(re.compile(r"/movies/$"))
     expect(cards(page)).to_have_count(TOTAL_MOVIES)
-    expect(page.get_by_label("Search movies")).to_have_value("")
+    expect(page.get_by_label("Search")).to_have_value("")
 
 
 def test_tc08_empty_search_result(page):
     page.goto("/movies/")
-    page.get_by_label("Search movies").fill("zzzz-no-such-movie")
+    page.get_by_label("Search").fill("zzzz-no-such-movie")
     apply_filters(page)
     expect(cards(page)).to_have_count(0)
-    expect(page.locator(".movie-filter-count")).to_contain_text("0")
-    expect(page.get_by_text("No movies found. Try other filters.")).to_be_visible()
+    expect(page.locator(".movie-filter-count")).to_have_text(
+        "No results found. Try another search."
+    )
 
 
 def test_tc09_movie_details_page(page):
@@ -308,8 +309,8 @@ def test_tc12_registration_validation_and_success(page):
     expect(page.get_by_role("button", name="Log out")).to_be_visible()
 
     page.goto("/accounts/profile/")
-    expect(page.locator(".profile-details")).to_contain_text(username)
-    expect(page.locator(".profile-details")).to_contain_text(f"{username}@example.com")
+    expect(page.locator(".my-profile-info")).to_contain_text(username)
+    expect(page.locator(".my-profile-info")).to_contain_text(f"{username}@example.com")
 
 
 def test_tc13_login_error_success_and_logout(page):
