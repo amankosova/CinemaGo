@@ -1,98 +1,219 @@
-# CinemaGo — combined demo project (15 films)
 
-This archive combines the **new Django/SQLite project** with the compatible catalogue,
-filters, showtime/seat-selection and booking screens. The old `cineseat` architecture
-was reviewed as a reference; its models and service code were **not** blindly copied,
-because it uses incompatible Customer/Event/Booking tables.
+# CinemaGo — Movie Ticket Booking System
 
-## Start from scratch (Windows / VS Code)
+## Project Information
+
+- **Lecture:** Tuesday, 17:00–20:00
+- **Group:** 2 — Ticket Booking System
+- **Team number:** 4
+- **Project name:** CinemaGo
+
+## Team Members and Contributions
+
+| Student ID | GitHub username | My contribution |
+|---|---|---|
+| 24B031930 | auylyua | Data & Database |
+| 25B031280 | zhumabayymagzhan | Testing, Analytics & Integration |
+| 25B031148 | nazerke18 | Application & Development |
+| 24B031643 | amankosova | Systems Analysis & Requirements |
+| 24B031842 | kenzy-b | Architecture & Security |
+
+## Project Overview
+
+CinemaGo is a web-based movie ticket booking system. It allows users to browse movies, search for films, select cinemas and showtimes, choose seats, and book tickets online.
+
+The system also provides user account management, demo payments, QR tickets, booking cancellation, and an administration panel.
+
+## Technologies
+
+- Python
+- Django
+- SQLite
+- HTML
+- CSS
+- JavaScript
+- Git and GitHub
+
+## Main Functions
+
+1. User registration, login and logout.
+2. Movie catalogue and movie details.
+3. Movie search and filtering.
+4. Cinema and showtime selection.
+5. Interactive seat selection.
+6. Ticket booking and confirmation.
+7. Demo payment and payment timer.
+8. QR ticket generation.
+9. Booking history and ticket cancellation.
+10. Ticket refund.
+11. Profile editing.
+12. Account deletion and confirmation.
+13. Password change.
+14. Password recovery.
+
+## End-term Demo Components
+
+| Component | Status | Description |
+|---|---|---|
+| 5+ functions | Implemented | Authentication, booking, payment, QR tickets, profile management and cancellation |
+| Multi-language | Implemented | English, Russian and Kazakh |
+| Search | Implemented | Movie search and catalogue filtering |
+| Admin panel | Implemented | Management of movies, cinemas, halls, genres and showtimes |
+
+## User Roles
+
+### Guest
+
+- Browse movies.
+- Search and filter movies.
+- View movie details and showtimes.
+- Register or log in.
+
+### Registered User
+
+- Select seats and book tickets.
+- Complete demo payments.
+- View QR tickets and booking history.
+- Cancel bookings.
+- Edit profile information.
+- Change or reset password.
+- Delete account.
+
+### Administrator
+
+- Manage movies.
+- Manage cinemas and halls.
+- Manage genres.
+- Manage showtimes.
+- Access the protected administration panel.
+
+## How to Run the Project
+
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/amankosova/CinemaGo.git
+cd CinemaGo
+```
+
+### 2. Create a virtual environment
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```powershell
 python -m pip install -r requirements.txt
+```
+
+### 4. Apply database migrations
+
+```powershell
 python manage.py migrate
+```
+
+### 5. Load demo data
+
+```powershell
 python manage.py seed_cinemago
+```
+
+### 6. Create an administrator account
+
+```powershell
+python manage.py createsuperuser
+```
+
+### 7. Check and run the application
+
+```powershell
 python manage.py check
-python manage.py test
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/movies/ and select a movie with future showtimes.
-To create an account use `/accounts/register/`. For the team management panel,
-create a LOCAL staff/admin account using `python manage.py createsuperuser` and visit `/panel/`.
+Open the application:
 
-**Do not unzip this onto your existing working directory.** Use a fresh folder and
-copy any personal changes consciously. The archive does NOT contain anyone's
-local `db.sqlite3`, `.git`, `.venv`, or credentials.
+- Movie catalogue: http://127.0.0.1:8000/movies/
+- Registration: http://127.0.0.1:8000/accounts/register/
+- Management panel: http://127.0.0.1:8000/panel/
 
-## Posters
+## Project Structure
 
-All **15 user-supplied `.webp`** files are in `posters/` (separate folder).
-The `seed_cinemago` management command copies them into `media/posters/` and links
-them with `Movie.poster`. The media folder is generated locally and excluded from Git.
-Run the command again to replenish missing poster copies; it does not delete data.
+- `accounts/` — authentication and profile management.
+- `cinema/` — movies, showtimes, bookings, payments and tickets.
+- `panel/` — administration and catalogue management.
+- `config/` — Django project configuration.
+- `templates/` — HTML templates.
+- `static/` — CSS and JavaScript files.
+- `locale/` — language translations.
+- `posters/` — movie poster assets.
+- `docs/` — project documentation.
+- `tests/` — automated tests.
+- `requirements.txt` — Python dependencies.
+- `manage.py` — Django management commands.
 
-## Content and limitations
+## Project Documentation
 
-- Movie titles and listed genres come from the provided catalogue; cinema names and
-  addresses are sample catalogue text. **Year 2026, duration 100 minutes, ticket
-  prices, halls and times are placeholders.**
-- There are 15 seeded catalogue titles. If an existing SQLite DB contains old titles,
-  `seed_cinemago` does NOT delete them. Seed a fresh DB for exactly 15.
-- The `Movie` data model supports one primary genre, not multiple tags.
-- User flow: catalogue/search/sort/filter → movie details → showtime → seat map →
-  booking confirmation → saved ticket → My Tickets/cancellation.
-- Booking is a learning/demo flow. No real payments, QR issuance, timer-based payment,
-  live ticket inventory API, or production-ready concurrency guarantees are included.
-  The previous `cineseat` implementation of mock payments/hold expiration was not
-  transplanted, as its data schema differs.
-- Django password hashing and login/logout are built-in. Login-attempt throttling
-  is not included; this is not ready for internet deployment.
-- Source image assets were provided by the user. Ensure you have rights to distribute
-  the posters outside the classroom.
+- [Requirements and Acceptance Criteria](requirements_and_acceptance_criteria.md)
+- [Use-Case Diagram](CinemaGo_Use_Case.png)
+- [ER Diagram](er_diagram.png)
+- [Database Schema](docs/database_schema.md)
+- [Permission Matrix](docs/permission_matrix.md)
+- [Acceptance Checklist](docs/acceptance_checklist.md)
+- [Exploratory Testing](docs/exploratory_testing.md)
+- [Regression Results](docs/regression_results.md)
 
-## Verification
+## Security
 
-We validated Python syntax and archive asset completeness. A Django end-to-end
-run could not be completed in this build environment because Django dependencies
-were unavailable; execute the commands above and check actual results locally.
+- Django password hashing.
+- Role-based access control.
+- Login-attempt throttling.
+- Protected administration panel.
+- CSRF protection.
+- Account deletion confirmation.
+- Password recovery through Django authentication.
 
-# CinemaGo — Movie Ticket Booking System
+Passwords, API keys and private credentials must not be committed to the repository.
 
-CinemaGo is a web-based cinema ticket booking application designed to streamline the process of browsing movies, selecting showtimes, choosing seats, and reserving tickets. Built with **Django** and **SQLite**, the platform features a dedicated Admin Panel for catalogue management and a role-based access control matrix to ensure secure interactions.
+## Testing
 
----
+Run all automated tests:
 
-##  Key Features & Functional Modules
+```powershell
+python manage.py test
+```
 
-### 1. Authentication & User Profile
-- **User Registration & Authentication:** Secure login and logout functionality for users.
-- **Role Permissions:** Distinct permissions for Guests, Registered Users, and System Administrators.
-- **Profile Management:** View registered user profile information (Username, Email).
+Run account-related tests:
 
-### 2. Movie Catalogue & Showtimes
-- **Movie Browsing & Search:** Filter and search movies by title or genre with interactive details (posters, ratings, descriptions).
-- **Showtimes & Schedules:** Browse upcoming session dates, screening times, and assigned cinema halls.
+```powershell
+python manage.py test accounts
+```
 
-### 3. Seat Selection & Booking System
-- **Interactive Seat Map:** Real-time seat availability preview per showtime.
-- **Ticket Reservation:** Booking confirmation for authenticated users.
-- **Booking History:** Personal history view for active and past movie reservations with cancellation support.
+Latest account test results:
 
-### 4. Admin Management (CRUD)
-- **Catalogue Control:** System Admins can add, update, or remove movies.
-- **Schedule Management:** Full CRUD operations for showtimes and cinema hall assignments.
-- **User Administration:** View registered users and manage access roles.
+- Total tests: 18
+- Passed: 18
+- Failed: 0
+- Execution time: 13.742 seconds
+- System issues: 0
 
----
+## Demo Data and Limitations
 
-## Project Architecture & Roles
+The application uses sample movie catalogue data for educational purposes. Demo data can be generated using the `seed_cinemago` command.
 
-The system development adheres to the **Five Main Project Areas**:
+Payments and refunds are simulated. The system does not process real financial transactions.
 
-1. **Systems Analysis & Requirements:** Defined 21 Functional Requirements (FR-01 to FR-21), Use-Case Diagram (UC-01 to UC-10), and Business Rules.
-2. **Data & Database:** Designed relational schema (`Users`, `Movies`, `Showtimes`, `Halls`, `Bookings`) with SQLite.
-3. **Application & Development:** Clean Django MVT architecture with modular apps (`accounts`, `cinema`, `panel`).
-4. **Architecture & Security:** Enforced Role-Based Access Control (RBAC) via custom authentication and decorators.
-5. **Testing, Analytics & Integration:** Unit testing suite, integration test scenarios, and user acceptance criteria verification.
+Password recovery email delivery depends on the configured email backend.
+
+The application is designed for classroom demonstration and is not intended for production deployment without additional security and reliability checks.
+
+## AI Usage
+
+AI tools were used to assist with development, debugging, documentation and testing. Generated suggestions were reviewed and adapted to the project requirements.
+
+## Repository
+
+https://github.com/amankosova/CinemaGo
