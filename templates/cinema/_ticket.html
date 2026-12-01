@@ -10,13 +10,7 @@
     
 {% if ticket.status == 'refunded' %}
   <span class="tag">
-    {% if LANGUAGE_CODE == 'ru' %}
-      Возвращено
-    {% elif LANGUAGE_CODE == 'kk' %}
-      Қайтарылды
-    {% else %}
-      Refunded
-    {% endif %}
+    {% trans "Refunded" %}
   </span>
 {% elif ticket.status == 'cancelled' %}
       <span class="tag">{% trans "Cancelled" %}</span>
@@ -24,9 +18,7 @@
       <span class="tag">{% trans "Watched" %}</span>
     {% elif ticket.reservation.status == 'paid' %}
   <span class="tag ok">
-    {% if LANGUAGE_CODE == 'ru' %}Оплачено
-    {% elif LANGUAGE_CODE == 'kk' %}Төленді
-    {% else %}Paid{% endif %}
+    {% trans "Paid" %}
   </span>
 {% else %}
   <span class="tag ok">{% trans "Booked" %}</span>
@@ -38,27 +30,22 @@
     <div class="ticket-code">{{ ticket.code }}</div>
     {% if ticket.status == 'booked' %}
       <details class="ticket-qr-details">
-        <summary>{% if LANGUAGE_CODE == 'ru' %}Показать QR билета{% elif LANGUAGE_CODE == 'kk' %}Билет QR-кодын көрсету{% else %}Show ticket QR{% endif %}</summary>
+        <summary>{% trans "Show ticket QR" %}</summary>
         <div class="ticket-qr-box">
-          <img src="{% url 'ticket_qr' ticket.pk %}" alt="Ticket QR: {{ ticket.code }}" loading="lazy">
-          <p>{% if LANGUAGE_CODE == 'ru' %}Демонстрационный QR для проверки билета{% elif LANGUAGE_CODE == 'kk' %}Билетті тексеруге арналған демо QR{% else %}Demo QR for ticket verification{% endif %}</p>
+          <img src="{% url 'ticket_qr' ticket.pk %}" alt="{% trans 'Ticket QR' %}: {{ ticket.code }}" loading="lazy">
+          <p>{% trans "Demo QR for ticket verification" %}</p>
         </div>
       </details>
     {% endif %}
   </div>
 
 {% if ticket.status == 'booked' and ticket.reservation.status == 'paid' and not ticket.showtime.is_past %}
+  {% trans "Refund this ticket? This is a demo refund." as refund_confirmation %}
   <form method="post" action="{% url 'ticket_refund' ticket.pk %}">
     {% csrf_token %}
     <button type="submit" class="btn btn-outline"
-            onclick="return confirm('Вернуть билет? Это демо-возврат.')">
-      {% if LANGUAGE_CODE == 'ru' %}
-        Вернуть билет
-      {% elif LANGUAGE_CODE == 'kk' %}
-        Билетті қайтару
-      {% else %}
-        Refund ticket
-      {% endif %}
+            onclick="return confirm('{{ refund_confirmation|escapejs }}')">
+      {% trans "Refund ticket" %}
     </button>
   </form>
 {% endif %}

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% get_current_language as lang %}
-{% block title %}Checkout | {% endblock %}
+{% block title %}{% trans "Checkout" %} | {% endblock %}
 {% block content %}
 <section class="section payment-section">
   <div class="container checkout-layout">
@@ -36,7 +36,7 @@
         </div>
         <div id="qr-panel" class="method-panel" hidden>
           <div class="method-panel-title">▦ {% if lang == 'kk' %}Демо QR-код{% elif lang == 'ru' %}Демонстрационный QR-код{% else %}Demo payment QR{% endif %}</div>
-          <div class="qr-wrapper"><img src="{{ qr_data }}" alt="Demo order QR" width="188" height="188"/></div>
+          <div class="qr-wrapper"><img src="{{ qr_data }}" alt="{% trans 'Demo order QR' %}" width="188" height="188"/></div>
           <p class="method-tip">{% if lang == 'kk' %}Бұл QR тек тест тапсырысын көрсетеді. Банктік төлем жасалмайды.{% elif lang == 'ru' %}QR содержит номер тестового заказа. Он не предназначен для перевода настоящих денег.{% else %}This QR identifies a demo order only. It cannot receive real payments.{% endif %}</p>
         </div>
         <button type="submit" class="btn pay-submit" id="pay-submit">{% if lang == 'kk' %}Тест төлемін растау{% elif lang == 'ru' %}Подтвердить демо-оплату{% else %}Confirm demo payment{% endif %} · {{ total }} ₸</button>

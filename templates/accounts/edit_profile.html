@@ -2,26 +2,14 @@
 {% load i18n %}
 
 {% block title %}
-  {% if LANGUAGE_CODE == "ru" %}
-    Редактировать профиль
-  {% elif LANGUAGE_CODE == "kk" %}
-    Профильді өзгерту
-  {% else %}
-    Edit Profile
-  {% endif %}
+  {% trans "Edit Profile" %}
 {% endblock %}
 
 {% block content %}
 <div class="container">
   <div class="auth-wrap">
 
-    {% if LANGUAGE_CODE == "ru" %}
-      <h1>Редактировать профиль</h1>
-    {% elif LANGUAGE_CODE == "kk" %}
-      <h1>Профильді өзгерту</h1>
-    {% else %}
-      <h1>Edit Profile</h1>
-    {% endif %}
+    <h1>{% trans "Edit Profile" %}</h1>
 
     <form method="post">
       {% csrf_token %}
@@ -34,21 +22,13 @@
         <p>
           <label for="{{ field.id_for_label }}">
             {% if field.name == "username" %}
-              {% if LANGUAGE_CODE == "ru" %}Имя пользователя
-              {% elif LANGUAGE_CODE == "kk" %}Пайдаланушы аты
-              {% else %}Username{% endif %}
+              {% trans "Username" %}
             {% elif field.name == "first_name" %}
-              {% if LANGUAGE_CODE == "ru" %}Имя
-              {% elif LANGUAGE_CODE == "kk" %}Аты
-              {% else %}First name{% endif %}
+              {% trans "First name" %}
             {% elif field.name == "last_name" %}
-              {% if LANGUAGE_CODE == "ru" %}Фамилия
-              {% elif LANGUAGE_CODE == "kk" %}Тегі
-              {% else %}Last name{% endif %}
+              {% trans "Last name" %}
             {% elif field.name == "email" %}
-              {% if LANGUAGE_CODE == "ru" %}Электронная почта
-              {% elif LANGUAGE_CODE == "kk" %}Электрондық пошта
-              {% else %}Email{% endif %}
+              {% trans "Email" %}
             {% else %}
               {{ field.label }}
             {% endif %}:
@@ -65,23 +45,11 @@
       {% endfor %}
 
       <button class="btn" type="submit">
-        {% if LANGUAGE_CODE == "ru" %}
-          Сохранить изменения
-        {% elif LANGUAGE_CODE == "kk" %}
-          Өзгерістерді сақтау
-        {% else %}
-          Save Changes
-        {% endif %}
+        {% trans "Save Changes" %}
       </button>
 
       <a class="btn btn-soft" href="{% url 'profile' %}">
-        {% if LANGUAGE_CODE == "ru" %}
-          Отмена
-        {% elif LANGUAGE_CODE == "kk" %}
-          Болдырмау
-        {% else %}
-          Cancel
-        {% endif %}
+        {% trans "Cancel" %}
       </a>
 
     </form>
@@ -89,13 +57,7 @@
     <hr style="margin: 24px 0; opacity: 0.2;">
 
     <a class="btn btn-soft" href="{% url 'password_change' %}">
-      {% if LANGUAGE_CODE == "ru" %}
-        Изменить пароль
-      {% elif LANGUAGE_CODE == "kk" %}
-        Құпиясөзді өзгерту
-      {% else %}
-        Change Password
-      {% endif %}
+      {% trans "Change Password" %}
     </a>
 
   </div>

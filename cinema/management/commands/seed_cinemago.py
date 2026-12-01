@@ -19,6 +19,8 @@ TRAILER_URLS = {'Бажа кинода': 'https://youtu.be/vfrxGyiAP5I', 'Бау
 
 CINEMAS = [('Halyk IMAX Aport Cinema East', 'Кульджинский тракт, 106, молл Aport East, 2 этаж'), ('Kinoforum 15 (ТРЦ Forum)', 'ул. Сейфуллина, 617, ТРЦ «Forum Almaty», 5-й этаж'), ('Cinemax Dostyk Multiplex', 'Самал-2, д. 111, ТРЦ «Достык Плаза»'), ('Lumiera Cinema (ЦУМ)', 'пр. Абылай хана, 62, «Арбат»')]
 
+CINEMA_ADDRESSES_KK = {'Halyk IMAX Aport Cinema East': 'Құлжа тас жолы, 106, Aport East сауда орталығы, 2-қабат', 'Kinoforum 15 (ТРЦ Forum)': 'Сейфуллин көшесі, 617, Forum Almaty сауда орталығы, 5-қабат', 'Cinemax Dostyk Multiplex': 'Самал-2 шағынауданы, 111, Dostyk Plaza сауда орталығы', 'Lumiera Cinema (ЦУМ)': 'Абылай хан даңғылы, 62, Арбат'}
+
 class Command(BaseCommand):
     help = "Seed 15 demo films, posters, cinemas, halls and future showtimes. Safe to run repeatedly."
 
@@ -87,8 +89,14 @@ class Command(BaseCommand):
             halls = []
             for name, address in CINEMAS:
                 cinema, _ = Cinema.objects.get_or_create(
-                    name=name, defaults={"city_ru":"Алматы","city_en":"Almaty", "address_ru":address,"address_en":address}
+                    name=name, defaults={"city_ru":"Алматы","city_en":"Almaty", "address_ru":address,"address_en":address,"city_kk":"Алматы","address_kk":CINEMA_ADDRESSES_KK[name]}
                 )
+                if not cinema.city_kk and cinema.city_ru == "Алматы":
+                    cinema.city_kk = "Алматы"
+                    cinema.save(update_fields=["city_kk"])
+                if not cinema.address_kk:
+                    cinema.address_kk = CINEMA_ADDRESSES_KK[name]
+                    cinema.save(update_fields=["address_kk"])
                 hall, _ = Hall.objects.get_or_create(
                     cinema=cinema, name="Demo Hall 1", defaults={"rows_count":4,"seats_per_row":8}
                 )

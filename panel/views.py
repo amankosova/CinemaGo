@@ -61,6 +61,7 @@ SECTIONS = {
         "columns": [
             (gettext_lazy("Name (English)"), "name_en"),
             (gettext_lazy("Name (Russian)"), "name_ru"),
+            (gettext_lazy("Name (Kazakh)"), "name_kk"),
         ],
     },
 }

@@ -209,7 +209,7 @@ msgid "My Tickets"
 msgstr "Мои билеты"
 
 msgid "Admin Panel"
-msgstr "Админ-панель"
+msgstr "Панель администратора"
 
 msgid "Profile"
 msgstr "Профиль"
@@ -498,4 +498,186 @@ msgstr "Загрузка трейлера…"
 
 msgid "Open trailer on YouTube"
 msgstr "Открыть трейлер на YouTube"
+
+msgid "✎ Edit Profile"
+msgstr "✎ Редактировать"
+
+msgid "🎟 My Tickets"
+msgstr "🎟 Мои билеты"
+
+msgid "Delete Account"
+msgstr "Удаление аккаунта"
+
+msgid "Edit Profile"
+msgstr "Редактировать профиль"
+
+msgid "First name"
+msgstr "Имя"
+
+msgid "Last name"
+msgstr "Фамилия"
+
+msgid "Save Changes"
+msgstr "Сохранить изменения"
+
+msgid "Change Password"
+msgstr "Изменить пароль"
+
+msgid "Are you sure you want to delete your account?"
+msgstr "Вы уверены, что хотите удалить свой аккаунт?"
+
+msgid "Warning!"
+msgstr "Внимание!"
+
+msgid "This action cannot be undone."
+msgstr "Это действие необратимо."
+
+msgid "Your tickets and reservations will also be deleted."
+msgstr "Ваши билеты и бронирования также будут удалены."
+
+msgid "Refunded"
+msgstr "Возвращено"
+
+msgid "Paid"
+msgstr "Оплачено"
+
+msgid "Show ticket QR"
+msgstr "Показать QR билета"
+
+msgid "Demo QR for ticket verification"
+msgstr "Демонстрационный QR для проверки билета"
+
+msgid "Refund ticket"
+msgstr "Вернуть билет"
+
+msgid "Refunded tickets"
+msgstr "Возвращённые билеты"
+
+msgid "Account created successfully."
+msgstr "Аккаунт успешно создан."
+
+msgid "Profile updated successfully."
+msgstr "Профиль успешно обновлён."
+
+msgid "Administrator accounts cannot be deleted here."
+msgstr "Аккаунты администраторов нельзя удалить здесь."
+
+msgid "Your account has been deleted successfully."
+msgstr "Ваш аккаунт успешно удалён."
+
+msgid "Incorrect password."
+msgstr "Неверный пароль."
+
+msgid "This showtime has already started."
+msgstr "Этот сеанс уже начался."
+
+msgid "Choose valid seats for an upcoming showtime."
+msgstr "Выберите доступные места на предстоящий сеанс."
+
+msgid "One of the seats is no longer free. Choose again."
+msgstr "Одно из мест уже занято. Выберите снова."
+
+msgid "Invalid reservation."
+msgstr "Недействительное бронирование."
+
+msgid "Select a demo payment method."
+msgstr "Выберите способ демооплаты."
+
+msgid "The ten-minute reservation has expired."
+msgstr "Десятиминутный срок бронирования истёк."
+
+msgid "Demo payment confirmed! Your tickets are in My Tickets."
+msgstr "Демооплата подтверждена! Ваши билеты в разделе «Мои билеты»."
+
+msgid "Unpaid booking cancelled."
+msgstr "Неоплаченное бронирование отменено."
+
+msgid "Paid tickets cannot be cancelled as unpaid bookings."
+msgstr "Оплаченные билеты нельзя отменить как неоплаченную бронь."
+
+msgid "This ticket cannot be refunded."
+msgstr "Этот билет нельзя вернуть."
+
+msgid "Ticket refunded successfully (demo)."
+msgstr "Билет успешно возвращён (демо)."
+
+msgid "City (Kazakh)"
+msgstr "Город (казахский)"
+
+msgid "Address (Kazakh)"
+msgstr "Адрес (казахский)"
+
+msgid "Name (Kazakh)"
+msgstr "Название (казахский)"
+
+msgid "Pending payment"
+msgstr "Ожидает оплаты"
+
+msgid "Payment pending"
+msgstr "Ожидает оплаты"
+
+msgid "Paid (demo)"
+msgstr "Оплачено (демо)"
+
+msgid "Expired"
+msgstr "Истекло"
+
+msgid "Demo card"
+msgstr "Демо-карта"
+
+msgid "Demo QR"
+msgstr "Демо QR"
+
+msgid "Ticket QR"
+msgstr "QR-код билета"
+
+msgid "Refund this ticket? This is a demo refund."
+msgstr "Вернуть билет? Это демо-возврат."
+
+msgid "Enter a valid YouTube video link (youtube.com or youtu.be)."
+msgstr "Введите действительную ссылку на видео YouTube (youtube.com или youtu.be)."
+
+msgid "Choose seats again"
+msgstr "Выбрать места снова"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Continue payment"
+msgstr "Продолжить оплату"
+
+msgid "Reservation expired"
+msgstr "Срок бронирования истёк"
+
+msgid ""
+"Your ten-minute seat hold has ended. The seats are available for a new "
+"booking."
+msgstr "Десятиминутный срок бронирования истёк. Места снова доступны."
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Title (Kazakh)"
+msgstr "Название (казахский)"
+
+msgid "Description (Kazakh)"
+msgstr "Описание (казахский)"
+
+msgid "Main cast"
+msgstr "Актёрский состав"
+
+msgid "Age rating"
+msgstr "Возрастное ограничение"
+
+msgid "Official YouTube trailer"
+msgstr "Официальный трейлер YouTube"
+
+msgid "Checkout"
+msgstr "Оплата"
+
+msgid "Demo order QR"
+msgstr "QR-код демозаказа"
+
+msgid "Movie trailer"
+msgstr "Трейлер фильма"
 

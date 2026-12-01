@@ -19,7 +19,7 @@ def pick(text_en, text_ru):
 class Genre(models.Model):
     name_en = models.CharField(_("Name (English)"), max_length=60)
     name_ru = models.CharField(_("Name (Russian)"), max_length=60)
-    name_kk = models.CharField("Name (Kazakh)", max_length=60, blank=True, default="")
+    name_kk = models.CharField(_("Name (Kazakh)"), max_length=60, blank=True, default="")
 
     class Meta:
         ordering = ["name_en"]
@@ -37,12 +37,12 @@ class Movie(models.Model):
     title_ru = models.CharField(_("Title (Russian)"), max_length=150)
     description_en = models.TextField(_("Description (English)"))
     description_ru = models.TextField(_("Description (Russian)"))
-    title_kk = models.CharField("Title (Kazakh)", max_length=150, blank=True, default="")
-    description_kk = models.TextField("Description (Kazakh)", blank=True, default="")
-    director = models.CharField("Director", max_length=250, blank=True, default="")
-    main_cast = models.TextField("Main cast", blank=True, default="")
-    country = models.CharField("Country", max_length=100, blank=True, default="")
-    age_rating = models.CharField("Age rating", max_length=10, blank=True, default="")
+    title_kk = models.CharField(_("Title (Kazakh)"), max_length=150, blank=True, default="")
+    description_kk = models.TextField(_("Description (Kazakh)"), blank=True, default="")
+    director = models.CharField(_("Director"), max_length=250, blank=True, default="")
+    main_cast = models.TextField(_("Main cast"), blank=True, default="")
+    country = models.CharField(_("Country"), max_length=100, blank=True, default="")
+    age_rating = models.CharField(_("Age rating"), max_length=10, blank=True, default="")
     genres = models.ManyToManyField(Genre, related_name="movies", blank=True)
     genre = models.ForeignKey(
         Genre, verbose_name=_("Genre"), on_delete=models.SET_NULL, null=True, blank=True
@@ -50,7 +50,7 @@ class Movie(models.Model):
     duration = models.PositiveIntegerField(_("Duration (min)"))
     year = models.PositiveIntegerField(_("Year"))
     poster = models.ImageField(_("Poster"), upload_to="posters/", blank=True)
-    trailer_url = models.URLField("Official YouTube trailer", max_length=500, blank=True, default="")
+    trailer_url = models.URLField(_("Official YouTube trailer"), max_length=500, blank=True, default="")
 
     class Meta:
         ordering = ["title_en"]
@@ -103,17 +103,19 @@ class Cinema(models.Model):
     city_ru = models.CharField(_("City (Russian)"), max_length=60)
     address_en = models.CharField(_("Address (English)"), max_length=200)
     address_ru = models.CharField(_("Address (Russian)"), max_length=200)
+    city_kk = models.CharField(_("City (Kazakh)"), max_length=60, blank=True, default="")
+    address_kk = models.CharField(_("Address (Kazakh)"), max_length=200, blank=True, default="")
 
     class Meta:
         ordering = ["name"]
 
     @property
     def city(self):
-        return pick(self.city_en, self.city_ru)
+        return (self.city_kk or self.city_ru or self.city_en) if get_language() == "kk" else pick(self.city_en, self.city_ru)
 
     @property
     def address(self):
-        return pick(self.address_en, self.address_ru)
+        return (self.address_kk or self.address_ru or self.address_en) if get_language() == "kk" else pick(self.address_en, self.address_ru)
 
     def __str__(self):
         return f"{self.name} ({self.city})"
@@ -212,10 +214,10 @@ class Ticket(models.Model):
     REFUNDED = "refunded"
 
     STATUS_CHOICES = [
-        (PENDING, "Pending payment"),
+        (PENDING, _("Pending payment")),
         (BOOKED, _("Booked")),
         (CANCELLED, _("Cancelled")),
-        (REFUNDED, "Refunded"),
+        (REFUNDED, _("Refunded")),
     ]
 
     user = models.ForeignKey(
@@ -252,10 +254,10 @@ class Reservation(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     expires_at = models.DateTimeField()
     status = models.CharField(max_length=12, default='pending', choices=[
-        ('pending', 'Pending payment'), ('paid', 'Paid (demo)'),
-        ('expired', 'Expired'), ('cancelled', 'Cancelled')])
+        ('pending', _('Pending payment')), ('paid', _('Paid (demo)')),
+        ('expired', _('Expired')), ('cancelled', _('Cancelled'))])
     payment_method = models.CharField(max_length=12, blank=True, choices=[
-        ('card', 'Demo card'), ('qr', 'Demo QR')])
+        ('card', _('Demo card')), ('qr', _('Demo QR'))])
     paid_at = models.DateTimeField(null=True, blank=True)
 
     @property

@@ -10,7 +10,7 @@ from django.contrib.auth.views import LoginView
 from django.db import transaction
 from django.shortcuts import redirect, render
 from django.utils import timezone
-from django.utils.translation import get_language
+from django.utils.translation import get_language, gettext as translate
 
 from .forms import RegisterForm, ProfileEditForm, DeleteAccountForm
 from .models import LoginAttempt
@@ -25,7 +25,7 @@ def register(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
-            messages.success(request, "Account created successfully.")
+            messages.success(request, translate("Account created successfully."))
             return redirect("home")
     else:
         form = RegisterForm()
@@ -45,7 +45,7 @@ def edit_profile(request):
 
         if form.is_valid():
             form.save()
-            messages.success(request, "Profile updated successfully.")
+            messages.success(request, translate("Profile updated successfully."))
             return redirect("profile")
     else:
         form = ProfileEditForm(instance=request.user)
@@ -62,7 +62,7 @@ def delete_account(request):
     if request.user.is_staff or request.user.is_superuser:
         messages.error(
             request,
-            "Administrator accounts cannot be deleted here."
+            translate("Administrator accounts cannot be deleted here.")
         )
         return redirect("profile")
 
@@ -81,11 +81,11 @@ def delete_account(request):
                 logout(request)
                 messages.success(
                     request,
-                    "Your account has been deleted successfully."
+                    translate("Your account has been deleted successfully.")
                 )
                 return redirect("home")
 
-            form.add_error("password", "Incorrect password.")
+            form.add_error("password", translate("Incorrect password."))
     else:
         form = DeleteAccountForm()
 

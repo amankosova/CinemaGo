@@ -64,13 +64,7 @@
 
     {% if refunded %}
       <h2 style="margin-top: 36px;">
-        {% if LANGUAGE_CODE == 'ru' %}
-          Возвращённые билеты
-        {% elif LANGUAGE_CODE == 'kk' %}
-          Қайтарылған билеттер
-        {% else %}
-          Refunded tickets
-        {% endif %}
+        {% trans "Refunded tickets" %}
       </h2>
 
       {% for ticket in refunded %}

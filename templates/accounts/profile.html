@@ -3,9 +3,7 @@
 {% load i18n %}
 
 {% block title %}
-  {% if LANGUAGE_CODE == "ru" %}Мой профиль
-  {% elif LANGUAGE_CODE == "kk" %}Менің профилім
-  {% else %}My Profile{% endif %}
+  {% trans "My Profile" %}
 {% endblock %}
 
 {% block content %}
@@ -226,9 +224,7 @@
       </div>
 
       <h1>
-        {% if LANGUAGE_CODE == "ru" %}Мой профиль
-        {% elif LANGUAGE_CODE == "kk" %}Менің профилім
-        {% else %}My Profile{% endif %}
+        {% trans "My Profile" %}
       </h1>
 
       <p class="my-profile-username">@{{ user.username }}</p>
@@ -239,27 +235,21 @@
 
         <div class="my-profile-item">
           <span>
-            {% if LANGUAGE_CODE == "ru" %}Имя пользователя
-            {% elif LANGUAGE_CODE == "kk" %}Пайдаланушы аты
-            {% else %}Username{% endif %}
+            {% trans "Username" %}
           </span>
           <strong>{{ user.username }}</strong>
         </div>
 
         <div class="my-profile-item">
           <span>
-            {% if LANGUAGE_CODE == "ru" %}Электронная почта
-            {% elif LANGUAGE_CODE == "kk" %}Электрондық пошта
-            {% else %}Email{% endif %}
+            {% trans "Email" %}
           </span>
           <strong>{{ user.email|default:"—" }}</strong>
         </div>
 
         <div class="my-profile-item">
           <span>
-            {% if LANGUAGE_CODE == "ru" %}Дата регистрации
-            {% elif LANGUAGE_CODE == "kk" %}Тіркелген күні
-            {% else %}Date joined{% endif %}
+            {% trans "Date joined" %}
           </span>
           <strong>{{ user.date_joined|date:"d M Y" }}</strong>
         </div>
@@ -269,39 +259,29 @@
       <div class="my-profile-actions">
 
         <a class="my-profile-button" href="{% url 'edit_profile' %}">
-          {% if LANGUAGE_CODE == "ru" %}✎ Редактировать
-          {% elif LANGUAGE_CODE == "kk" %}✎ Өзгерту
-          {% else %}✎ Edit Profile{% endif %}
+          {% trans "✎ Edit Profile" %}
         </a>
 
         <a class="my-profile-button" href="{% url 'my_tickets' %}">
-          {% if LANGUAGE_CODE == "ru" %}🎟 Мои билеты
-          {% elif LANGUAGE_CODE == "kk" %}🎟 Менің билеттерім
-          {% else %}🎟 My Tickets{% endif %}
+          {% trans "🎟 My Tickets" %}
         </a>
 
         {% if not user.is_staff and not user.is_superuser %}
           <a class="my-profile-button peach" href="{% url 'delete_account' %}">
-            {% if LANGUAGE_CODE == "ru" %}Удалить аккаунт
-            {% elif LANGUAGE_CODE == "kk" %}Аккаунтты өшіру
-            {% else %}Delete Account{% endif %}
+            {% trans "Delete Account" %}
           </a>
         {% endif %}
 
         {% if user.is_superuser %}
           <a class="my-profile-button" href="{% url 'panel' %}">
-            {% if LANGUAGE_CODE == "ru" %}Панель администратора
-            {% elif LANGUAGE_CODE == "kk" %}Әкімші панелі
-            {% else %}Admin Panel{% endif %}
+            {% trans "Admin Panel" %}
           </a>
         {% endif %}
 
         <form method="post" action="{% url 'logout' %}">
           {% csrf_token %}
           <button class="my-profile-button light" type="submit">
-            {% if LANGUAGE_CODE == "ru" %}Выйти
-            {% elif LANGUAGE_CODE == "kk" %}Шығу
-            {% else %}Log out{% endif %}
+            {% trans "Log out" %}
           </button>
         </form>
 

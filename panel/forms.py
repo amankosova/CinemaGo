@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from cinema.models import Cinema, Genre, Hall, Movie, Showtime
 
@@ -48,7 +49,7 @@ class MovieForm(StyledForm):
         if url:
             movie = Movie(trailer_url=url)
             if not movie.trailer_video_id:
-                raise forms.ValidationError("Enter a valid YouTube video link (youtube.com or youtu.be).")
+                raise forms.ValidationError(_("Enter a valid YouTube video link (youtube.com or youtu.be)."))
         return url
 
 
@@ -56,7 +57,7 @@ class MovieForm(StyledForm):
 class CinemaForm(StyledForm):
     class Meta:
         model = Cinema
-        fields = ["name", "city_en", "city_ru", "address_en", "address_ru"]
+        fields = ["name", "city_en", "city_ru", "city_kk", "address_en", "address_ru", "address_kk"]
 
 
 class HallForm(StyledForm):
