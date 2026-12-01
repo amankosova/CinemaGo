@@ -20,19 +20,19 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 msgid "Page not found"
-msgstr "Page not found"
+msgstr "Бет табылмады"
 
 msgid "The page you are looking for does not exist or was moved."
-msgstr "The page you are looking for does not exist or was moved."
+msgstr "Іздеген бетіңіз жоқ немесе басқа мекенжайға көшірілген."
 
 msgid "Back to home"
-msgstr "Back to home"
+msgstr "Басты бетке оралу"
 
 msgid "This page is for staff only"
-msgstr "This page is for staff only"
+msgstr "Бұл бет тек қызметкерлерге арналған"
 
 msgid "Your account does not have access to the admin panel."
-msgstr "Your account does not have access to the admin panel."
+msgstr "Аккаунтыңыздың басқару панеліне кіру құқығы жоқ."
 
 msgid "Home"
 msgstr "Басты бет"
@@ -203,13 +203,13 @@ msgid "Continue"
 msgstr "Жалғастыру"
 
 msgid "Showtimes"
-msgstr "Showtimes"
+msgstr "Сеанстар"
 
 msgid "Movie, cinema or showtime"
-msgstr "Movie, cinema or showtime"
+msgstr "Фильм, кинотеатр немесе сеанс"
 
 msgid "Type a title, cinema or city"
-msgstr "Type a title, cinema or city"
+msgstr "Фильмнің, кинотеатрдың немесе қаланың атауын енгізіңіз"
 
 msgid "Genre"
 msgstr "Жанр"
@@ -218,22 +218,22 @@ msgid "All genres"
 msgstr "Барлық жанрлар"
 
 msgid "Search"
-msgstr "Search"
+msgstr "Іздеу"
 
 msgid "Nothing found"
-msgstr "Nothing found"
+msgstr "Ештеңе табылмады"
 
 msgid "Try a different word or clear the filters."
-msgstr "Try a different word or clear the filters."
+msgstr "Басқа сөзді енгізіңіз немесе сүзгілерді тазалаңыз."
 
 msgid "Clear filters"
-msgstr "Clear filters"
+msgstr "Сүзгілерді тазалау"
 
 msgid "Cinemas"
-msgstr "Cinemas"
+msgstr "Кинотеатрлар"
 
 msgid "Choose seats"
-msgstr "Choose seats"
+msgstr "Орындарды таңдау"
 
 msgid "Search movies"
 msgstr "Фильм іздеу"
@@ -311,13 +311,13 @@ msgid "Delete"
 msgstr "Жою"
 
 msgid "Are you sure you want to delete this item?"
-msgstr "Are you sure you want to delete this item?"
+msgstr "Бұл жазбаны өшіргіңіз келетініне сенімдісіз бе?"
 
 msgid "Yes, delete"
-msgstr "Yes, delete"
+msgstr "Иә, өшіру"
 
 msgid "Cancel"
-msgstr "Бас тарту"
+msgstr "Болдырмау"
 
 msgid "Add new"
 msgstr "Қосу"
@@ -372,4 +372,263 @@ msgstr "Трейлер жүктелуде…"
 
 msgid "Open trailer on YouTube"
 msgstr "Трейлерді YouTube-та ашу"
+
+msgid "✎ Edit Profile"
+msgstr "✎ Өзгерту"
+
+msgid "🎟 My Tickets"
+msgstr "🎟 Менің билеттерім"
+
+msgid "Delete Account"
+msgstr "Аккаунтты өшіру"
+
+msgid "Edit Profile"
+msgstr "Профильді өзгерту"
+
+msgid "First name"
+msgstr "Аты"
+
+msgid "Last name"
+msgstr "Тегі"
+
+msgid "Save Changes"
+msgstr "Өзгерістерді сақтау"
+
+msgid "Change Password"
+msgstr "Құпиясөзді өзгерту"
+
+msgid "Are you sure you want to delete your account?"
+msgstr "Аккаунтыңызды өшіргіңіз келетініне сенімдісіз бе?"
+
+msgid "Warning!"
+msgstr "Ескерту!"
+
+msgid "This action cannot be undone."
+msgstr "Бұл әрекетті қайтару мүмкін емес."
+
+msgid "Your tickets and reservations will also be deleted."
+msgstr "Билеттеріңіз бен брондауларыңыз да өшіріледі."
+
+msgid "Refunded"
+msgstr "Қайтарылды"
+
+msgid "Paid"
+msgstr "Төленді"
+
+msgid "Show ticket QR"
+msgstr "Билет QR-кодын көрсету"
+
+msgid "Demo QR for ticket verification"
+msgstr "Билетті тексеруге арналған демо QR"
+
+msgid "Refund ticket"
+msgstr "Билетті қайтару"
+
+msgid "Refunded tickets"
+msgstr "Қайтарылған билеттер"
+
+msgid "Account created successfully."
+msgstr "Аккаунт сәтті құрылды."
+
+msgid "Profile updated successfully."
+msgstr "Профиль сәтті жаңартылды."
+
+msgid "Administrator accounts cannot be deleted here."
+msgstr "Әкімші аккаунттарын бұл жерде өшіруге болмайды."
+
+msgid "Your account has been deleted successfully."
+msgstr "Аккаунтыңыз сәтті өшірілді."
+
+msgid "Incorrect password."
+msgstr "Құпиясөз қате."
+
+msgid "This showtime has already started."
+msgstr "Бұл сеанс басталып кетті."
+
+msgid "Choose valid seats for an upcoming showtime."
+msgstr "Алдағы сеансқа қолжетімді орындарды таңдаңыз."
+
+msgid "One of the seats is no longer free. Choose again."
+msgstr "Орындардың бірі бос емес. Қайта таңдаңыз."
+
+msgid "Invalid reservation."
+msgstr "Жарамсыз брондау."
+
+msgid "Select a demo payment method."
+msgstr "Демо төлем әдісін таңдаңыз."
+
+msgid "The ten-minute reservation has expired."
+msgstr "Брондаудың он минуттық мерзімі аяқталды."
+
+msgid "Demo payment confirmed! Your tickets are in My Tickets."
+msgstr "Демо төлем расталды! Билеттеріңіз «Менің билеттерім» бөлімінде."
+
+msgid "Unpaid booking cancelled."
+msgstr "Төленбеген брондау тоқтатылды."
+
+msgid "Paid tickets cannot be cancelled as unpaid bookings."
+msgstr "Төленген билеттерді төленбеген брондау ретінде тоқтатуға болмайды."
+
+msgid "This ticket cannot be refunded."
+msgstr "Бұл билетті қайтаруға болмайды."
+
+msgid "Ticket refunded successfully (demo)."
+msgstr "Билет сәтті қайтарылды (демо)."
+
+msgid "City (Kazakh)"
+msgstr "Қала (қазақша)"
+
+msgid "Address (Kazakh)"
+msgstr "Мекенжай (қазақша)"
+
+msgid "Name (Kazakh)"
+msgstr "Атауы (қазақша)"
+
+msgid "Pending payment"
+msgstr "Төлем күтілуде"
+
+msgid "Payment pending"
+msgstr "Төлем күтілуде"
+
+msgid "Paid (demo)"
+msgstr "Төленді (демо)"
+
+msgid "Expired"
+msgstr "Мерзімі аяқталды"
+
+msgid "Demo card"
+msgstr "Демо карта"
+
+msgid "Demo QR"
+msgstr "Демо QR"
+
+msgid "Ticket QR"
+msgstr "Билет QR-коды"
+
+msgid "Refund this ticket? This is a demo refund."
+msgstr "Билетті қайтару керек пе? Бұл демо қайтарым."
+
+msgid "Enter a valid YouTube video link (youtube.com or youtu.be)."
+msgstr "YouTube бейнесінің жарамды сілтемесін енгізіңіз (youtube.com немесе youtu.be)."
+
+msgid "Choose seats again"
+msgstr "Орындарды қайта таңдау"
+
+msgid "Close"
+msgstr "Жабу"
+
+msgid "Continue payment"
+msgstr "Төлемді жалғастыру"
+
+msgid "Reservation expired"
+msgstr "Брондау мерзімі аяқталды"
+
+msgid ""
+"Your ten-minute seat hold has ended. The seats are available for a new "
+"booking."
+msgstr ""
+"Орындарды он минутқа сақтау мерзімі аяқталды. Орындар қайта брондауға "
+"қолжетімді."
+
+msgid "Address"
+msgstr "Мекенжай"
+
+msgid "Address (English)"
+msgstr "Мекенжай (ағылшынша)"
+
+msgid "Address (Russian)"
+msgstr "Мекенжай (орысша)"
+
+msgid "Cinema"
+msgstr "Кинотеатр"
+
+msgid "City"
+msgstr "Қала"
+
+msgid "City (English)"
+msgstr "Қала (ағылшынша)"
+
+msgid "City (Russian)"
+msgstr "Қала (орысша)"
+
+msgid "Deleted."
+msgstr "Өшірілді."
+
+msgid "Description (English)"
+msgstr "Сипаттама (ағылшынша)"
+
+msgid "Description (Russian)"
+msgstr "Сипаттама (орысша)"
+
+msgid "Duration (min)"
+msgstr "Ұзақтығы (мин)"
+
+msgid "Genres"
+msgstr "Жанрлар"
+
+msgid "Hall name"
+msgstr "Зал атауы"
+
+msgid "Halls"
+msgstr "Залдар"
+
+msgid "Name"
+msgstr "Атауы"
+
+msgid "Name (English)"
+msgstr "Атауы (ағылшынша)"
+
+msgid "Name (Russian)"
+msgstr "Атауы (орысша)"
+
+msgid "Password"
+msgstr "Құпиясөз"
+
+msgid "Poster"
+msgstr "Постер"
+
+msgid "Price (KZT)"
+msgstr "Бағасы (₸)"
+
+msgid "Rows"
+msgstr "Қатарлар"
+
+msgid "Saved."
+msgstr "Сақталды."
+
+msgid "Seats in a row"
+msgstr "Қатардағы орындар"
+
+msgid "Title"
+msgstr "Атауы"
+
+msgid "Title (English)"
+msgstr "Атауы (ағылшынша)"
+
+msgid "Title (Russian)"
+msgstr "Атауы (орысша)"
+
+msgid "Title (Kazakh)"
+msgstr "Атауы (қазақша)"
+
+msgid "Description (Kazakh)"
+msgstr "Сипаттама (қазақша)"
+
+msgid "Main cast"
+msgstr "Актерлер құрамы"
+
+msgid "Age rating"
+msgstr "Жас шектеуі"
+
+msgid "Official YouTube trailer"
+msgstr "YouTube-тағы ресми трейлер"
+
+msgid "Checkout"
+msgstr "Төлем"
+
+msgid "Demo order QR"
+msgstr "Демо тапсырыстың QR-коды"
+
+msgid "Movie trailer"
+msgstr "Фильм трейлері"
 

@@ -3,7 +3,7 @@ from datetime import timedelta
 from io import BytesIO
 import base64
 import uuid
-from django.utils.translation import get_language
+from django.utils.translation import get_language, gettext as translate
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
@@ -182,7 +182,7 @@ def movie_detail(request, pk):
 def seat_select(request, pk):
     showtime = get_object_or_404(Showtime.objects.select_related('movie', 'hall__cinema'), pk=pk)
     if showtime.is_past:
-        messages.error(request, 'This showtime has already started.')
+        messages.error(request, translate('This showtime has already started.'))
         return redirect('movie_detail', pk=showtime.movie_id)
     taken = showtime.taken_seat_ids()
     rows = []
@@ -215,7 +215,7 @@ def booking_confirm(request, pk):
     showtime = get_object_or_404(Showtime.objects.select_related('movie', 'hall__cinema'), pk=pk)
     seats = _valid_seats(request, showtime)
     if showtime.is_past or not seats:
-        messages.error(request, 'Choose valid seats for an upcoming showtime.')
+        messages.error(request, translate('Choose valid seats for an upcoming showtime.'))
         return redirect('seat_select', pk=pk)
     expire_reservations()
     try:
@@ -232,7 +232,7 @@ def booking_confirm(request, pk):
                 for seat in seats
             ])
     except IntegrityError:
-        messages.error(request, 'One of the seats is no longer free. Choose again.')
+        messages.error(request, translate('One of the seats is no longer free. Choose again.'))
         return redirect('seat_select', pk=pk)
     return redirect('checkout', order_id=order.pk)
 
@@ -276,11 +276,11 @@ def booking_create(request, pk):
     try:
         order_id = uuid.UUID(order_id)
     except (ValueError, TypeError, AttributeError):
-        messages.error(request, 'Invalid reservation.')
+        messages.error(request, translate('Invalid reservation.'))
         return redirect('my_tickets')
     method = request.POST.get('payment_method', '')
     if method not in ('card', 'qr'):
-        messages.error(request, 'Select a demo payment method.')
+        messages.error(request, translate('Select a demo payment method.'))
         return redirect('seat_select', pk=pk)
     # An order token alone never authorizes payment; ownership is checked in SQL.
     try:
@@ -291,7 +291,7 @@ def booking_create(request, pk):
             if order.tickets.exclude(user=request.user).exists():
                 raise Http404
             if order.status != 'pending' or order.expires_at <= timezone.now() or order.showtime.is_past:
-                messages.error(request, 'The ten-minute reservation has expired.')
+                messages.error(request, translate('The ten-minute reservation has expired.'))
                 return redirect('my_tickets')
             order.status = 'paid'
             order.payment_method = method
@@ -299,9 +299,9 @@ def booking_create(request, pk):
             order.save(update_fields=['status','payment_method','paid_at'])
             Ticket.objects.filter(reservation=order, user=request.user, status=Ticket.PENDING).update(status=Ticket.BOOKED)
     except (ValueError, TypeError):
-        messages.error(request, 'Invalid reservation.')
+        messages.error(request, translate('Invalid reservation.'))
         return redirect('my_tickets')
-    messages.success(request, 'Demo payment confirmed! Your tickets are in My Tickets.')
+    messages.success(request, translate('Demo payment confirmed! Your tickets are in My Tickets.'))
     return redirect('my_tickets')
 
 
@@ -344,9 +344,9 @@ def ticket_cancel(request, pk):
                 if not order.tickets.filter(status=Ticket.PENDING).exists():
                     order.status = 'cancelled'
                     order.save(update_fields=['status'])
-                messages.success(request, 'Unpaid booking cancelled.')
+                messages.success(request, translate('Unpaid booking cancelled.'))
         elif ticket.status == Ticket.BOOKED:
-            messages.info(request, 'Paid tickets cannot be cancelled as unpaid bookings.')
+            messages.info(request, translate('Paid tickets cannot be cancelled as unpaid bookings.'))
     return redirect('my_tickets')
 
 @login_required
@@ -372,13 +372,13 @@ def ticket_refund(request, pk):
             or ticket.reservation.status != "paid"
             or ticket.showtime.starts_at <= timezone.now()
         ):
-            messages.error(request, "This ticket cannot be refunded.")
+            messages.error(request, translate("This ticket cannot be refunded."))
             return redirect("my_tickets")
 
         ticket.status = Ticket.REFUNDED
         ticket.save(update_fields=["status"])
 
-    messages.success(request, "Ticket refunded successfully (demo).")
+    messages.success(request, translate("Ticket refunded successfully (demo)."))
     return redirect("my_tickets")
 @login_required
 def ticket_qr(request, pk):

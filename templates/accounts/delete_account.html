@@ -3,73 +3,28 @@
 {% load i18n %}
 
 {% block title %}
-  {% if LANGUAGE_CODE == "ru" %}
-    Удаление аккаунта
-  {% elif LANGUAGE_CODE == "kk" %}
-    Аккаунтты өшіру
-  {% else %}
-    Delete Account
-  {% endif %}
+  {% trans "Delete Account" %}
 {% endblock %}
 
 {% block content %}
 <div class="container">
   <div class="auth-wrap">
 
-    {% if LANGUAGE_CODE == "ru" %}
-      <h1>Удаление аккаунта</h1>
-      <p>Вы уверены, что хотите удалить свой аккаунт?</p>
-      <p>
-        <strong>Внимание!</strong>
-        Это действие необратимо.
-        Ваши билеты и бронирования также будут удалены.
-      </p>
-    {% elif LANGUAGE_CODE == "kk" %}
-      <h1>Аккаунтты өшіру</h1>
-      <p>Аккаунтыңызды өшіргіңіз келетініне сенімдісіз бе?</p>
-      <p>
-        <strong>Ескерту!</strong>
-        Бұл әрекетті қайтару мүмкін емес.
-        Билеттеріңіз бен брондауларыңыз да өшіріледі.
-      </p>
-    {% else %}
-      <h1>Delete Account</h1>
-      <p>Are you sure you want to delete your account?</p>
-      <p>
-        <strong>Warning!</strong>
-        This action cannot be undone.
-        Your tickets and reservations will also be deleted.
-      </p>
-    {% endif %}
+    <h1>{% trans "Delete Account" %}</h1>
+    <p>{% trans "Are you sure you want to delete your account?" %}</p>
+    <p><strong>{% trans "Warning!" %}</strong> {% trans "This action cannot be undone." %} {% trans "Your tickets and reservations will also be deleted." %}</p>
 
-{% if LANGUAGE_CODE == "ru" %}
-<form method="post" onsubmit="return confirm('Вы точно хотите удалить аккаунт?');">
-{% elif LANGUAGE_CODE == "kk" %}
-<form method="post" onsubmit="return confirm('Аккаунтыңызды өшіргіңіз келетініне сенімдісіз бе?');">
-{% else %}
-<form method="post" onsubmit="return confirm('Are you sure you want to delete your account?');">
-{% endif %}
+{% trans "Are you sure you want to delete your account?" as confirm_delete %}
+<form method="post" onsubmit="return confirm('{{ confirm_delete|escapejs }}');">
       {% csrf_token %}
       {{ form.as_p }}
 
       <button class="btn" type="submit">
-        {% if LANGUAGE_CODE == "ru" %}
-          Удалить аккаунт
-        {% elif LANGUAGE_CODE == "kk" %}
-          Аккаунтты өшіру
-        {% else %}
-          Delete Account
-        {% endif %}
+        {% trans "Delete Account" %}
       </button>
 
       <a class="btn btn-soft" href="{% url 'profile' %}">
-        {% if LANGUAGE_CODE == "ru" %}
-          Отмена
-        {% elif LANGUAGE_CODE == "kk" %}
-          Болдырмау
-        {% else %}
-          Cancel
-        {% endif %}
+        {% trans "Cancel" %}
       </a>
     </form>
 
