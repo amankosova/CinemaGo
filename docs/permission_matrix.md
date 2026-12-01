@@ -2,60 +2,73 @@
 
 ## 1. Overview
 
-This document describes role-based access permissions in the CinemaGo ticket booking system.
+CinemaGo uses Django authentication and role-based access control to protect user accounts and administrative operations.
 
-The system distinguishes three user roles:
+The system distinguishes three main access categories:
 
-- **Guest:** A visitor who is not logged in.
-- **Registered User:** An authenticated user without staff privileges.
-- **Staff/Admin:** An authenticated user with `is_staff=True`.
+- Guest: An unauthenticated visitor.
+- Registered User: An authenticated user without superuser privileges.
+- Administrator: An authenticated user with `is_superuser=True`.
 
 ## 2. Permission Matrix
 
-| Action | Guest | Registered User | Staff/Admin |
-|---|:---:|:---:|:---:|
-| View movie list page | Yes | Yes | Yes |
-| Access admin dashboard | No | No | Yes |
-| View movies in admin panel | No | No | Yes |
-| Add movie | No | No | Yes |
-| Edit movie | No | No | Yes |
-| Delete movie | No | No | Yes |
-| Add genre | No | No | Yes |
-| Edit genre | No | No | Yes |
-| Delete genre | No | No | Yes |
+| Action | Guest | Registered User | Administrator |
+|---|---|---|---|
+| Browse movie catalogue | Yes | Yes | Yes |
+| Search movies and cinemas | Yes | Yes | Yes |
+| View movie details and showtimes | Yes | Yes | Yes |
+| Register an account | Yes | — | — |
+| Log in | Yes | — | — |
+| Manage own profile | No | Yes | Yes |
+| Change own password | No | Yes | Yes |
+| Reserve seats | No | Yes | Yes |
+| Complete demo payment | No | Yes | Yes |
+| View own tickets and QR codes | No | Yes | Yes |
+| Cancel own tickets | No | Yes | Yes |
+| Access management dashboard | No | No | Yes |
+| Manage movies | No | No | Yes |
+| Manage genres | No | No | Yes |
 | Manage cinemas | No | No | Yes |
 | Manage halls | No | No | Yes |
 | Manage showtimes | No | No | Yes |
 
 ## 3. Permission Implementation
 
-The administrative views use the `@staff_required` decorator.
+The custom management panel uses the `@staff_required` decorator.
 
-This decorator performs two checks:
+The decorator performs two checks:
 
-1. The user must be authenticated using Django's `login_required`.
-2. The user must have `is_staff=True`.
+1. The user must be authenticated through Django's `login_required`.
+2. The user must have `is_superuser=True`.
 
-If the user is not authenticated, Django redirects the user to the configured login URL.
+Unauthenticated users are redirected to the login page.
 
-If the user is authenticated but does not have staff privileges, the application returns a 403 Forbidden response.
+Authenticated users without superuser privileges receive a 403 Forbidden response.
 
-## 4. Code References
+The `is_staff` flag alone does not grant access to the custom management panel.
 
-- `cinema/views.py` — public home and movie list views.
-- `panel/views.py` — administrative dashboard and management operations.
-- `panel/decorators.py` — staff access verification.
-- `cinema/models.py` — movie, genre, and booking database models.
+## 4. Security Requirements
 
-## 5. Security Rules
+- Administrative CRUD operations must be restricted to authorized administrators.
+- Users must only access their own reservations and tickets.
+- Passwords must be stored securely using Django password hashing.
+- Authentication must be required for booking and payment operations.
+- Unauthorized access must be rejected.
+- Login throttling must restrict repeated failed authentication attempts.
 
-- Guest users cannot access the administrative panel.
-- Regular registered users cannot manage movies or genres.
-- Staff users can access the administrative management views.
-- Administrative create, update, and delete operations are protected by the staff decorator.
+## 5. Code References
 
-## 6. Conclusion
+- `panel/decorators.py` — administrative access control.
+- `panel/urls.py` — administrative CRUD routes.
+- `panel/views.py` — management operations.
+- `cinema/views.py` — catalogue and booking operations.
+- `accounts/views.py` — authentication and profile management.
+- `accounts/models.py` — login attempt tracking.
 
-CinemaGo uses Django authentication and staff-based access control to restrict administrative operations.
+## 6. Planned Improvement
 
-The permission matrix documents the access rules verified in the reviewed view and decorator code.
+Additional separation of staff and superuser permissions is planned to provide more granular administrative access control.
+
+## 7. Conclusion
+
+CinemaGo separates public access, authenticated user operations and administrative management. The current custom management panel requires superuser privileges.
