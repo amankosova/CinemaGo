@@ -35,13 +35,7 @@
 
     <p class="muted" style="margin-top: 15px;">
       <a href="{% url 'password_reset' %}">
-        {% if LANGUAGE_CODE == "ru" %}
-          Забыли пароль?
-        {% elif LANGUAGE_CODE == "kk" %}
-          Құпиясөзді ұмыттыңыз ба?
-        {% else %}
-          Forgot Password?
-        {% endif %}
+        {% trans "Forgot Password?" %}
       </a>
     </p>
 

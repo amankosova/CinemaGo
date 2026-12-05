@@ -43,6 +43,7 @@ class MovieForm(StyledForm):
             "description_ru": forms.Textarea(attrs={"rows": 4}),
             "description_kk": forms.Textarea(attrs={"rows": 4}),
         }
+        labels = {"genres": _("Genres")}
 
     def clean_trailer_url(self):
         url = self.cleaned_data.get("trailer_url", "")

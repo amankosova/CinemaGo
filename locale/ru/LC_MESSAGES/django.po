@@ -3,14 +3,13 @@
 # This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PROJECT VERSION\n"
+"Project-Id-Version: CinemaGo\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-11-13 18:29+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"PO-Revision-Date: 2026-12-05 00:00+0500\n"
+"Last-Translator: CinemaGo contributors\n"
 "Language: ru\n"
 "Language-Team: ru <LL@li.org>\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
@@ -681,3 +680,199 @@ msgstr "QR-код демозаказа"
 msgid "Movie trailer"
 msgstr "Трейлер фильма"
 
+msgid "Payment status"
+msgstr "Статус оплаты"
+
+msgid "Ticket reference"
+msgstr "Номер билета"
+
+msgid "United States"
+msgstr "США"
+
+msgid "Kazakhstan"
+msgstr "Казахстан"
+
+msgid "Kyrgyzstan"
+msgstr "Кыргызстан"
+
+msgid "United Kingdom"
+msgstr "Великобритания"
+
+msgid "China"
+msgstr "Китай"
+
+msgid "Back to Login"
+msgstr "Вернуться ко входу"
+
+msgid "Back to Profile"
+msgstr "Вернуться в профиль"
+
+msgid "Best regards,"
+msgstr "С уважением,"
+
+msgid "Check Your Email"
+msgstr "Проверьте почту"
+
+msgid "CinemaGo Team."
+msgstr "Команда CinemaGo."
+
+msgid "CinemaGo demo ticket verified."
+msgstr "Демонстрационный билет CinemaGo подтверждён."
+
+msgid "Cinemas found"
+msgstr "Найдено кинотеатров"
+
+msgid "Click the link below to set a new password:"
+msgstr "Для установки нового пароля перейдите по ссылке:"
+
+msgid "Complete your booking"
+msgstr "Завершите бронирование"
+
+msgid "Confirm Password"
+msgstr "Подтвердите пароль"
+
+msgid "Confirm demo payment"
+msgstr "Подтвердить демо-оплату"
+
+msgid "Demo QR payment"
+msgstr "Оплата по QR"
+
+msgid "Demo payment QR"
+msgstr "Демонстрационный QR-код"
+
+msgid "Duration: longest first"
+msgstr "Длительность: сначала длинные"
+
+msgid "Duration: shortest first"
+msgstr "Длительность: сначала короткие"
+
+msgid "Enter your account email address."
+msgstr "Введите электронную почту вашего аккаунта."
+
+msgid "Explore the catalogue, then choose a cinema and a convenient showtime."
+msgstr "Найдите фильм в каталоге, затем выберите кинотеатр и удобный сеанс."
+
+msgid "Forgot Password?"
+msgstr "Забыли пароль?"
+
+#, python-format
+msgid "Hello, %(username)s!"
+msgstr "Здравствуйте, %(username)s!"
+
+msgid "If an account with this email exists, we have sent a password reset link."
+msgstr "Если аккаунт с указанным email существует, мы отправили ссылку для восстановления пароля."
+
+msgid "If time runs out, your hold expires and seats become available."
+msgstr "Если не оплатить вовремя, бронь истечёт и места освободятся."
+
+msgid "If you did not receive an email, check your spam folder."
+msgstr "Если письмо не пришло, проверьте папку «Спам»."
+
+msgid "If you did not request a password reset, please ignore this email."
+msgstr "Если вы не запрашивали восстановление пароля, проигнорируйте это письмо."
+
+msgid "Incorrect username or password. Please try again."
+msgstr "Неверное имя пользователя или пароль. Попробуйте ещё раз."
+
+msgid "Invalid Link"
+msgstr "Недействительная ссылка"
+
+msgid "Invalid QR code or cancelled ticket."
+msgstr "QR-код недействителен или билет отменён."
+
+msgid "Invalid ticket"
+msgstr "Билет недействителен"
+
+msgid "Log In"
+msgstr "Войти"
+
+msgid "Movie or cinema"
+msgstr "Фильм или кинотеатр"
+
+msgid "New Password"
+msgstr "Новый пароль"
+
+msgid "No results found. Try another search."
+msgstr "Ничего не найдено. Попробуйте другой запрос."
+
+msgid "Open menu"
+msgstr "Открыть меню"
+
+msgid "Password Changed"
+msgstr "Пароль изменён"
+
+msgid "Password Successfully Reset"
+msgstr "Пароль успешно изменён"
+
+msgid "Password reset on CinemaGo"
+msgstr "Восстановление пароля CinemaGo"
+
+msgid "Payment method"
+msgstr "Способ оплаты"
+
+msgid "Pick available seats on the seat map and see your total before booking."
+msgstr "Отметьте свободные места на схеме зала. Сумма заказа появится сразу."
+
+msgid "Request New Link"
+msgstr "Запросить новую ссылку"
+
+msgid "Reset Password"
+msgstr "Восстановление пароля"
+
+msgid "Review and confirm your reservation. Find your tickets under My Tickets."
+msgstr "Проверьте заказ и подтвердите бронь. Билеты появятся в разделе «Мои билеты»."
+
+msgid "Save Password"
+msgstr "Сохранить пароль"
+
+msgid "Saved demo card"
+msgstr "Сохранённая тестовая карта"
+
+msgid "Send Reset Link"
+msgstr "Отправить ссылку"
+
+msgid "Set New Password"
+msgstr "Установить новый пароль"
+
+msgid "Student demo: no real money is charged."
+msgstr "Учебный проект: реальные деньги не списываются."
+
+msgid "This QR identifies a demo order only. It cannot receive real payments."
+msgstr "QR содержит номер тестового заказа. Он не предназначен для перевода настоящих денег."
+
+msgid "This is a simulated card, not a real bank card. No card details are collected."
+msgstr "Это учебный способ оплаты. Настоящие данные карты вводить не нужно."
+
+msgid "This link has expired or has already been used."
+msgstr "Ссылка устарела или уже была использована."
+
+msgid "Ticket verification"
+msgstr "Проверка билета"
+
+msgid "Time expired"
+msgstr "Время вышло"
+
+msgid "Time left to pay"
+msgstr "Осталось на оплату"
+
+#, python-brace-format
+msgid "Too many failed attempts. Try again in {minutes}:{seconds:02d}."
+msgstr "Слишком много неудачных попыток. Повторите через {minutes}:{seconds:02d}."
+
+msgid "Valid ticket"
+msgstr "Билет действителен"
+
+msgid "You can now log in with your new password."
+msgstr "Теперь вы можете войти в аккаунт с новым паролем."
+
+msgid "You requested a password reset for your CinemaGo account."
+msgstr "Вы запросили восстановление пароля на сайте CinemaGo."
+
+msgid "Your order"
+msgstr "Ваш заказ"
+
+msgid "Your password has been changed successfully."
+msgstr "Ваш пароль успешно изменён."
+
+msgid "Your seats are held for 10 minutes. Choose a demo payment method."
+msgstr "Места удерживаются 10 минут. Выберите способ демонстрационной оплаты."

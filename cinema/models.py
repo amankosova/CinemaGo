@@ -16,6 +16,15 @@ def pick(text_en, text_ru):
     return text_ru if get_language() == "ru" and text_ru else text_en
 
 
+COUNTRY_LABELS = {
+    "США": _("United States"),
+    "Казахстан": _("Kazakhstan"),
+    "Кыргызстан": _("Kyrgyzstan"),
+    "Великобритания": _("United Kingdom"),
+    "Китай": _("China"),
+}
+
+
 class Genre(models.Model):
     name_en = models.CharField(_("Name (English)"), max_length=60)
     name_ru = models.CharField(_("Name (Russian)"), max_length=60)
@@ -92,6 +101,11 @@ class Movie(models.Model):
     @property
     def genre_names(self):
         return ", ".join(genre.name for genre in self.genres.all()) or (self.genre.name if self.genre else "")
+
+    @property
+    def country_display(self):
+        countries = (value.strip() for value in self.country.split(","))
+        return ", ".join(str(COUNTRY_LABELS.get(country, country)) for country in countries)
 
     def __str__(self):
         return self.title
@@ -199,7 +213,7 @@ class Showtime(models.Model):
         return self.hall.rows_count * self.hall.seats_per_row - len(self.taken_seat_ids())
 
     def __str__(self):
-        return f"{self.movie.title_en} - {self.starts_at:%d.%m.%Y %H:%M}"
+        return f"{self.movie.title} - {self.starts_at:%d.%m.%Y %H:%M}"
 
 
 def make_ticket_code():

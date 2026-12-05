@@ -118,6 +118,62 @@ def cards(page):
     return page.locator(".poster-grid .movie-card")
 
 
+def test_mobile_catalogue_prioritizes_leading_posters_and_reserves_space(page):
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.emulate_media(reduced_motion="reduce")
+    route_pattern = "**/media/posters/**"
+    page.route(route_pattern, lambda route: route.abort())
+    page.goto("/movies/", wait_until="domcontentloaded")
+
+    posters = page.locator(".poster-tile img")
+    expect(posters.first).to_have_attribute("loading", "eager")
+    expect(posters.first).to_have_attribute("fetchpriority", "high")
+    expect(posters.nth(1)).to_have_attribute("loading", "eager")
+    assert set(posters.evaluate_all("images => images.slice(2).map(img => img.loading)")) == {"lazy"}
+    expect(page.locator(".movie-preview img").first).to_have_attribute("loading", "lazy")
+
+    frame = page.locator(".poster-tile .poster-img").first
+    before = frame.bounding_box()
+    assert before["width"] / before["height"] == pytest.approx(2 / 3, abs=.01)
+    assert posters.first.evaluate("img => img.naturalWidth") == 0
+    page.unroute(route_pattern)
+    page.reload(wait_until="domcontentloaded")
+    posters.first.evaluate("img => img.decode()")
+    assert frame.bounding_box() == before
+
+    posters.last.scroll_into_view_if_needed()
+    posters.last.evaluate("img => img.decode()")
+    assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+
+
+def test_home_hero_loads_on_desktop_and_cinema_images_are_lazy(page):
+    hero_requests = []
+    page.route("https://**/*", lambda route: route.abort())
+    page.on("request", lambda request: hero_requests.append(request.url) if request.url.endswith("/img/hero.svg") else None)
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto("/")
+    hero = page.locator(".hero-art img")
+    assert hero.evaluate("img => img.currentSrc").startswith("data:image/")
+    assert not hero_requests
+    expect(page.locator(".cinema-photo img").first).to_have_attribute("loading", "lazy")
+
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.wait_for_function(
+        "img => img.currentSrc.endsWith('/img/hero.svg') && img.naturalWidth > 0",
+        arg=hero.element_handle(),
+    )
+    expect(hero).to_be_visible()
+    expect(hero).to_have_attribute("fetchpriority", "high")
+    assert hero_requests
+    bounds = hero.bounding_box()
+    assert bounds["width"] / bounds["height"] == pytest.approx(4 / 3, abs=.01)
+
+    page.goto(page.locator(".poster-tile").first.get_attribute("href"))
+    detail_poster = page.locator(".movie-poster-wrap .poster-img img")
+    expect(detail_poster).to_have_attribute("loading", "eager")
+    expect(detail_poster).to_have_attribute("fetchpriority", "high")
+
+
 def apply_filters(page):
     page.get_by_role("button", name="Apply").click()
 

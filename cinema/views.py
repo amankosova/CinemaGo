@@ -7,7 +7,7 @@ from django.utils.translation import get_language, gettext as translate
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
-from django.db.models import Q
+from django.db.models import F, Q
 from django.http import Http404, HttpResponseNotAllowed
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -390,13 +390,13 @@ def ticket_qr(request, pk):
     from urllib.parse import urlencode
 
     ticket = get_object_or_404(
-        Ticket.objects.filter(Q(reservation__isnull=True) | Q(reservation__user=request.user)),
+        Ticket.objects.filter(reservation__user=request.user, reservation__status='paid'),
         pk=pk, user=request.user, status=Ticket.BOOKED
     )
     token = signing.dumps({'pk': ticket.pk, 'code': ticket.code}, salt='cinemago-ticket-v1')
     verify_url = request.build_absolute_uri(reverse('verify_ticket_qr')) + '?' + urlencode({'token':token})
     buffer = BytesIO()
-    qrcode.make(verify_url, box_size=7, border=3).save(buffer, format='PNG')
+    qrcode.make(verify_url, box_size=7, border=4).save(buffer, format='PNG')
     response = HttpResponse(buffer.getvalue(), content_type='image/png')
     response['Cache-Control'] = 'private, no-store'
     response['X-Content-Type-Options'] = 'nosniff'
@@ -409,7 +409,10 @@ def verify_ticket_qr(request):
     token = request.GET.get('token', '')
     try:
         data = signing.loads(token, salt='cinemago-ticket-v1')
-        ticket = Ticket.objects.filter(pk=data.get('pk'), code=data.get('code'), status=Ticket.BOOKED).first()
+        ticket = Ticket.objects.filter(
+            pk=data.get('pk'), code=data.get('code'), status=Ticket.BOOKED,
+            reservation__status='paid', reservation__user_id=F('user_id'),
+        ).first()
     except (signing.BadSignature, TypeError, ValueError, AttributeError):
         ticket = None
     valid = ticket is not None
