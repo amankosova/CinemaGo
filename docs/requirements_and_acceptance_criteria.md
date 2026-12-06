@@ -18,15 +18,15 @@ CinemaGo provides an online cinema ticket booking system where users can browse 
 | FR-08 | The system shall display movie details and trailers. |
 | FR-09 | Users shall be able to view cinema locations and showtimes. |
 | FR-10 | Users shall be able to select available seats. |
-| FR-11 | The system shall create temporary seat reservations. |
+| FR-11 | The system shall create temporary seat reservations that are held for 10 minutes. |
 | FR-12 | The system shall support demo card and QR payments. |
 | FR-13 | Users shall receive tickets with QR codes after successful payment. |
 | FR-14 | Users shall be able to view their own tickets. |
 | FR-15 | The system shall support eligible ticket cancellations and demo refunds. |
 | FR-16 | The system shall release expired seat reservations. |
 | FR-17 | The interface shall support English, Russian and Kazakh. |
-| FR-18 | Administrators shall be able to manage movies, genres, cinemas, halls and showtimes. |
-| FR-19 | The system shall restrict unauthorized administrative access. |
+| FR-18 | Administrators shall be able to manage movies, genres, cinemas, halls and showtimes; unauthorized users shall be denied access to the management panel. |
+| FR-19 | A user shall be able to select at most 6 seats in one booking. |
 | FR-20 | The system shall limit repeated failed login attempts. |
 
 ## 3. Business Rules
@@ -54,7 +54,7 @@ CinemaGo provides an online cinema ticket booking system where users can browse 
 | AC-04 | Search by cinema name | Matching cinemas are displayed. |
 | AC-05 | Apply filters and sorting | Catalogue results match the selected options. |
 | AC-06 | Switch interface language | Content is displayed in the selected language where translations are available. |
-| AC-07 | Select an available seat | A temporary reservation is created after confirmation. |
+| AC-07 | Select an available seat | A temporary reservation is created after confirmation; selecting more than 6 seats in one booking is rejected. |
 | AC-08 | Select an already reserved seat | Duplicate active booking is prevented. |
 | AC-09 | Complete demo payment | Reservation is marked as paid and tickets become booked. |
 | AC-10 | Open My Tickets | The user's tickets and QR codes are displayed. |
@@ -84,10 +84,10 @@ The following scenarios require additional validation before the final examinati
 |---|---|---|
 | Authentication and profile | FR-01–FR-04, FR-20 | AC-01, AC-02, AC-13, AC-14 |
 | Catalogue and search | FR-05–FR-09 | AC-03–AC-05 |
-| Booking and payment | FR-10–FR-13, FR-16 | AC-07–AC-11 |
+| Booking and payment | FR-10–FR-13, FR-16, FR-19 | AC-07–AC-11 |
 | Ticket management | FR-14–FR-15 | AC-10, AC-12 |
 | Localization | FR-17 | AC-06 |
-| Administration and security | FR-18–FR-19 | AC-15, AC-16 |
+| Administration and security | FR-18 | AC-15, AC-16 |
 
 ## 7. Conclusion
 
