@@ -13,24 +13,29 @@
       {% csrf_token %}
 
       <div class="hall-box">
-        <div class="screen">{% trans "Screen" %}</div>
+        <div class="seat-viewport" tabindex="0" role="region" aria-label="{% trans 'Choose your seats' %}">
+          <div class="seat-map">
+            <div class="screen">{% trans "Screen" %}</div>
 
-        <div class="seat-rows">
-          {% for row in rows %}
-            <div class="seat-row">
-              <span class="row-letter">{{ row.letter }}</span>
-              {% for item in row.seats %}
-                {% if item.taken %}
-                  <span class="seat taken" title="{% trans 'Taken' %}"><span>{{ item.seat.number }}</span></span>
-                {% else %}
-                  <label class="seat" title="{{ item.seat.label }}">
-                    <input type="checkbox" name="seats" value="{{ item.seat.id }}" data-label="{{ item.seat.label }}">
-                    <span>{{ item.seat.number }}</span>
-                  </label>
-                {% endif %}
+            <div class="seat-rows">
+              {% for row in rows %}
+                <div class="seat-row">
+                  <span class="row-letter">{{ row.letter }}</span>
+                  {% for item in row.seats %}
+                    {% if item.taken %}
+                      <span class="seat taken" title="{% trans 'Taken' %}"><span>{{ item.seat.number }}</span></span>
+                    {% else %}
+                      <label class="seat" title="{{ item.seat.label }}">
+                        <input type="checkbox" name="seats" value="{{ item.seat.id }}" data-label="{{ item.seat.label }}"
+                               aria-label="{{ item.seat.label }}">
+                        <span>{{ item.seat.number }}</span>
+                      </label>
+                    {% endif %}
+                  {% endfor %}
+                </div>
               {% endfor %}
             </div>
-          {% endfor %}
+          </div>
         </div>
 
         <div class="legend">

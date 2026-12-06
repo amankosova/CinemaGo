@@ -1,9 +1,8 @@
 
 {% extends 'base.html' %}
 {% load static i18n %}
-{% block title %}Movies | {% endblock %}
+{% block title %}{% trans "Movies" %} | {% endblock %}
 {% block content %}
-{% get_current_language as LANGUAGE_CODE %}
 
 <section class="section">
   <div class="container">
@@ -16,15 +15,13 @@
 
       <label>
         <span>
-          {% if LANGUAGE_CODE == 'kk' %}Іздеу
-          {% elif LANGUAGE_CODE == 'ru' %}Поиск
-          {% else %}Search{% endif %}
+          {% trans "Search" %}
         </span>
 
         <input type="search"
                name="q"
                value="{{ search_query }}"
-               placeholder="{% if LANGUAGE_CODE == 'kk' %}Фильм немесе кинотеатр{% elif LANGUAGE_CODE == 'ru' %}Фильм или кинотеатр{% else %}Movie or cinema{% endif %}">
+               placeholder="{% trans "Movie or cinema" %}">
       </label>
 
       <label>
@@ -44,9 +41,7 @@
 
       <label>
         <span>
-          {% if LANGUAGE_CODE == 'kk' %}Кинотеатр
-          {% elif LANGUAGE_CODE == 'ru' %}Кинотеатр
-          {% else %}Cinema{% endif %}
+          {% trans "Cinema" %}
         </span>
 
         <select name="cinema">
@@ -83,15 +78,11 @@
           </option>
 
           <option value="duration_short" {% if selected_sort == 'duration_short' %}selected{% endif %}>
-            {% if LANGUAGE_CODE == 'kk' %}Ұзақтығы: қысқадан ұзаққа
-            {% elif LANGUAGE_CODE == 'ru' %}Длительность: сначала короткие
-            {% else %}Duration: shortest first{% endif %}
+            {% trans "Duration: shortest first" %}
           </option>
 
           <option value="duration_long" {% if selected_sort == 'duration_long' %}selected{% endif %}>
-            {% if LANGUAGE_CODE == 'kk' %}Ұзақтығы: ұзақтан қысқаға
-            {% elif LANGUAGE_CODE == 'ru' %}Длительность: сначала длинные
-            {% else %}Duration: longest first{% endif %}
+            {% trans "Duration: longest first" %}
           </option>
 
         </select>
@@ -131,16 +122,12 @@
 
         <div class="section-head">
           <h2>
-            {% if LANGUAGE_CODE == 'kk' %}Кинотеатрлар
-            {% elif LANGUAGE_CODE == 'ru' %}Кинотеатры
-            {% else %}Cinemas{% endif %}
+            {% trans "Cinemas" %}
           </h2>
         </div>
 
         <p class="movie-filter-count">
-          {% if LANGUAGE_CODE == 'kk' %}Табылған кинотеатрлар
-          {% elif LANGUAGE_CODE == 'ru' %}Найдено кинотеатров
-          {% else %}Cinemas found{% endif %}:
+          {% trans "Cinemas found" %}:
           {{ cinema_cards|length }}
         </p>
 
@@ -155,7 +142,7 @@
                 {% if item.photo %}
                   <img src="{{ item.photo.0 }}"
                        alt="{{ item.cinema.name }}"
-                       loading="lazy"
+                       {% if forloop.first and not movies %}loading="eager"{% else %}loading="lazy" decoding="async"{% endif %}
                        referrerpolicy="no-referrer">
                 {% else %}
                   <span aria-hidden="true">🎬</span>
@@ -195,13 +182,7 @@
     {% if not movies and not cinema_cards %}
 
       <p class="movie-filter-count">
-        {% if LANGUAGE_CODE == 'kk' %}
-          Ештеңе табылмады. Басқа атауды енгізіп көріңіз.
-        {% elif LANGUAGE_CODE == 'ru' %}
-          Ничего не найдено. Попробуйте другой запрос.
-        {% else %}
-          No results found. Try another search.
-        {% endif %}
+        {% trans "No results found. Try another search." %}
       </p>
 
     {% endif %}

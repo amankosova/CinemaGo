@@ -12,7 +12,10 @@ document.addEventListener("click", function (event) {
   const ticketButton = event.target.closest("[data-ticket-qr-open]");
   if (ticketButton) {
     const dialog = document.getElementById(ticketButton.dataset.ticketQrOpen);
-    if (dialog && typeof dialog.showModal === "function") dialog.showModal();
+    if (dialog && !dialog.open && typeof dialog.showModal === "function") {
+      dialog.addEventListener("close", () => ticketButton.focus({ preventScroll: true }), { once: true });
+      dialog.showModal();
+    }
     return;
   }
   const trailerButton = event.target.closest("[data-trailer-open]");
@@ -24,7 +27,7 @@ document.addEventListener("click", function (event) {
     if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
     frame.replaceChildren();
     const iframe = document.createElement("iframe");
-    iframe.title = "Movie trailer";
+    iframe.title = frame.dataset.videoTitle;
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
@@ -61,25 +64,36 @@ document.addEventListener("click", function (event) {
   const toggle = document.querySelector("[data-mobile-menu-toggle]");
   const menu = document.getElementById("cinemago-mobile-navigation");
   if (!toggle || !menu) return;
+  const languageMenu = menu.querySelector(".lang-menu");
   const closeMenu = () => {
     toggle.setAttribute("aria-expanded", "false");
     menu.classList.remove("mobile-menu-open");
+    if (languageMenu) languageMenu.open = false;
   };
   toggle.addEventListener("click", () => {
     const opening = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(opening));
-    menu.classList.toggle("mobile-menu-open", opening);
+    if (opening) {
+      toggle.setAttribute("aria-expanded", "true");
+      menu.classList.add("mobile-menu-open");
+    } else {
+      closeMenu();
+    }
   });
   menu.addEventListener("click", event => {
     if (event.target.closest("a")) closeMenu();
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
+    if (languageMenu?.open) {
+      languageMenu.open = false;
+      languageMenu.querySelector("summary").focus();
+    } else if (menu.classList.contains("mobile-menu-open")) {
+      closeMenu();
+      toggle.focus();
+    }
   });
   document.addEventListener("click", event => {
     if (!event.target.closest(".site-header")) closeMenu();
   });
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 900) closeMenu();
-  });
+  window.matchMedia("(max-width: 900px)").addEventListener("change", closeMenu);
 })();

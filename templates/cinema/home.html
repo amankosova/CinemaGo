@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 {% load static i18n %}
 {% block content %}
-{% get_current_language as LANGUAGE_CODE %}
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-text">
@@ -9,7 +8,12 @@
       <p class="lead">{% trans 'Find your next cinema experience with CinemaGo.' %}</p>
       <a class="btn" href="{% url 'movie_list' %}">{% trans 'Explore movies' %}</a>
     </div>
-    <div class="hero-art"><img src="{% static 'img/hero.svg' %}" alt="CinemaGo"></div>
+    <picture class="hero-art">
+      {# The stylesheet hides the artwork at this breakpoint. #}
+      <source media="(max-width: 900px)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'/%3E">
+      <img src="{% static 'img/hero.svg' %}" alt="CinemaGo" width="560" height="420"
+           loading="eager" fetchpriority="high">
+    </picture>
   </div>
 </section>
 <section class="section now-showing">
@@ -17,7 +21,7 @@
     <div class="section-head"><h2>{% trans 'Now Showing' %}</h2><a class="see-all" href="{% url 'movie_list' %}">{% trans 'All movies' %} →</a></div>
     <div class="poster-grid home-poster-grid">
       {% for movie in movies %}
-        {% include 'cinema/_movie_tile.html' %}
+        {% include 'cinema/_movie_tile.html' with has_hero_image=True %}
       {% empty %}<p>{% trans 'No movies yet.' %}</p>{% endfor %}
     </div>
   </div>
@@ -29,7 +33,7 @@
       {% for item in cinemas %}
         <article class="cinema-home-card">
           <div class="cinema-photo">
-            {% if item.photo %}<img src="{{ item.photo.0 }}" alt="{{ item.cinema.name }}" loading="lazy" referrerpolicy="no-referrer">{% else %}<span aria-hidden="true">🎬</span>{% endif %}
+            {% if item.photo %}<img src="{{ item.photo.0 }}" alt="{{ item.cinema.name }}" loading="lazy" decoding="async" referrerpolicy="no-referrer">{% else %}<span aria-hidden="true">🎬</span>{% endif %}
           </div>
           <div class="cinema-home-body"><h3>{{ item.cinema.name }}</h3>
 <p>
@@ -55,21 +59,21 @@
         <span class="step-circle">1</span>
         <div class="step-details">
           <strong>{% trans 'Choose a movie' %}</strong>
-          <p>{% if LANGUAGE_CODE == 'kk' %}Каталогтан фильмді таңдап, өзіңізге ыңғайлы кинотеатр мен сеансты табыңыз.{% elif LANGUAGE_CODE == 'ru' %}Найдите фильм в каталоге, затем выберите кинотеатр и удобный сеанс.{% else %}Explore the catalogue, then choose a cinema and a convenient showtime.{% endif %}</p>
+          <p>{% trans "Explore the catalogue, then choose a cinema and a convenient showtime." %}</p>
         </div>
       </div>
       <div class="step-home">
         <span class="step-circle">2</span>
         <div class="step-details">
           <strong>{% trans 'Select your seats' %}</strong>
-          <p>{% if LANGUAGE_CODE == 'kk' %}Зал сызбасынан бос орындарды таңдаңыз. Бағасы бірден көрсетіледі.{% elif LANGUAGE_CODE == 'ru' %}Отметьте свободные места на схеме зала. Сумма заказа появится сразу.{% else %}Pick available seats on the seat map and see your total before booking.{% endif %}</p>
+          <p>{% trans "Pick available seats on the seat map and see your total before booking." %}</p>
         </div>
       </div>
       <div class="step-home">
         <span class="step-circle">3</span>
         <div class="step-details">
           <strong>{% trans 'Confirm your booking' %}</strong>
-          <p>{% if LANGUAGE_CODE == 'kk' %}Таңдауыңызды тексеріп, броньды растаңыз. Билеттеріңіз «Менің билеттерім» бөлімінде сақталады.{% elif LANGUAGE_CODE == 'ru' %}Проверьте заказ и подтвердите бронь. Билеты появятся в разделе «Мои билеты».{% else %}Review and confirm your reservation. Find your tickets under My Tickets.{% endif %}</p>
+          <p>{% trans "Review and confirm your reservation. Find your tickets under My Tickets." %}</p>
         </div>
       </div>
     </div>

@@ -2,7 +2,10 @@
 <article class="movie-card">
   <a class="poster-tile" href="{% url 'movie_detail' movie.pk %}" aria-label="{{ movie.title }}">
     <div class="poster-img">
-      {% if movie.poster %}<img src="{{ movie.poster.url }}" alt="{{ movie.title }}" loading="lazy">
+      {% if movie.poster %}
+        <img src="{{ movie.poster.url }}" alt="{{ movie.title }}"
+             {% if forloop.counter <= 2 %}loading="eager"{% else %}loading="lazy" decoding="async"{% endif %}
+             {% if forloop.first and not has_hero_image %}fetchpriority="high"{% endif %}>
       {% else %}<div class="no-poster">{{ movie.title|first }}</div>{% endif %}
     </div>
     <div class="poster-title">{{ movie.title }}</div>
@@ -10,7 +13,7 @@
   </a>
   <aside class="movie-preview" role="note" aria-label="{% trans 'Movie details' %}" aria-hidden="true">
     <div class="preview-layout">
-      {% if movie.poster %}<img src="{{ movie.poster.url }}" alt="" loading="lazy">{% endif %}
+      {% if movie.poster %}<img src="{{ movie.poster.url }}" alt="" loading="lazy" decoding="async">{% endif %}
       <div class="preview-info">
         <strong>{{ movie.title }}</strong>
         <div class="preview-facts">{{ movie.year }} · {{ movie.duration }} {% trans 'min' %}{% if movie.age_rating %} · {{ movie.age_rating }}{% endif %}</div>

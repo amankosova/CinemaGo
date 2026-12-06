@@ -3,11 +3,11 @@
 
 {% block panel_content %}
 <div class="panel-top">
-  <h1>{{ section.title }}</h1>
+  <h1 id="panel-list-title">{{ section.title }}</h1>
   <a class="btn" href="{% url 'panel_create' key %}">{% trans "Add new" %}</a>
 </div>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-labelledby="panel-list-title">
   <table class="data">
     <thead>
       <tr>

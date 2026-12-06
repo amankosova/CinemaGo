@@ -10,7 +10,7 @@ from django.contrib.auth.views import LoginView
 from django.db import transaction
 from django.shortcuts import redirect, render
 from django.utils import timezone
-from django.utils.translation import get_language, gettext as translate
+from django.utils.translation import gettext as translate
 
 from .forms import RegisterForm, ProfileEditForm, DeleteAccountForm
 from .models import LoginAttempt
@@ -99,27 +99,13 @@ def delete_account(request):
 MAX_FAILURES = 5
 LOCK_SECONDS = 300
 
-LOGIN_TEXT = {
-    "en": {
-        "invalid": "Incorrect username or password. Please try again.",
-        "locked": "Too many failed attempts. Try again in {minutes}:{seconds:02d}.",
-    },
-    "ru": {
-        "invalid": "Неверное имя пользователя или пароль. Попробуйте ещё раз.",
-        "locked": "Слишком много неудачных попыток. Повторите через {minutes}:{seconds:02d}.",
-    },
-    "kk": {
-        "invalid": "Пайдаланушы аты немесе құпиясөз қате. Қайта көріңіз.",
-        "locked": "Кіру әрекеттерінің саны асып кетті. {minutes}:{seconds:02d} кейін қайталап көріңіз.",
-    },
-}
-
-
 def login_message(kind, remaining=0):
-    language = (get_language() or 'en').split('-')[0]
-    dictionary = LOGIN_TEXT.get(language, LOGIN_TEXT['en'])
+    if kind == 'invalid':
+        return translate("Incorrect username or password. Please try again.")
     minutes, seconds = divmod(max(0, remaining), 60)
-    return dictionary[kind].format(minutes=minutes, seconds=seconds)
+    return translate("Too many failed attempts. Try again in {minutes}:{seconds:02d}.").format(
+        minutes=minutes, seconds=seconds,
+    )
 
 
 class SecureLoginView(LoginView):

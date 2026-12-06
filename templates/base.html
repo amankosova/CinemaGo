@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %}CinemaGo</title>
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261129-mobile-1">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261205-ticket-actions">
 </head>
 <body>
 <header class="site-header"><div class="container header-row">
   <a class="brand" href="{% url 'home' %}" aria-label="CinemaGo - {% trans 'Home' %}"><span class="brand-a">Cinema</span><span class="brand-b">Go</span></a>
-  <button class="mobile-nav-toggle" type="button" aria-controls="cinemago-mobile-navigation" aria-expanded="false" aria-label="{% if LANGUAGE_CODE == 'ru' %}Открыть меню{% elif LANGUAGE_CODE == 'kk' %}Мәзірді ашу{% else %}Open menu{% endif %}" data-mobile-menu-toggle>
+  <button class="mobile-nav-toggle" type="button" aria-controls="cinemago-mobile-navigation" aria-expanded="false" aria-label="{% trans 'Open menu' %}" data-mobile-menu-toggle>
     <span class="mobile-nav-icon" aria-hidden="true"><span></span><span></span><span></span></span>
   </button>
   <div class="header-content" id="cinemago-mobile-navigation">
@@ -38,7 +38,6 @@
         <button type="submit" class="{% if LANGUAGE_CODE == 'en' %}on{% endif %}" title="English" aria-label="English" aria-pressed="{% if LANGUAGE_CODE == 'en' %}true{% else %}false{% endif %}">🇺🇸 EN</button>
       </form>
     </div>
-      </div>
     </details>
     <div class="user-box">
     {% if user.is_authenticated %}
@@ -57,6 +56,6 @@
 {% if messages %}<div class="toasts" role="status">{% for message in messages %}<div class="toast {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
 <main>{% block content %}{% endblock %}</main>
 <footer class="site-footer"><div class="container">CinemaGo</div></footer>
-<script src="{% static 'js/app.js' %}"></script>
+<script src="{% static 'js/app.js' %}?v=20261205-i18n"></script>
 {% block scripts %}{% endblock %}
 </body></html>

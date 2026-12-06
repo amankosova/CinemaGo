@@ -117,7 +117,9 @@ python -m pip install -r requirements.txt
 python manage.py migrate
 ```
 
-### 5. Load demo data
+### 5. Load demo data locally
+
+The seed command populates the local SQLite database and copies source posters from `posters/` to `media/posters/`.
 
 ```powershell
 python manage.py seed_cinemago
@@ -159,10 +161,12 @@ Open the application:
 
 ## Project Documentation
 
-- [Requirements and Acceptance Criteria](requirements_and_acceptance_criteria.md)
-- [Use-Case Diagram](CinemaGo_Use_Case.png)
-- [ER Diagram](er_diagram.png)
+- [Requirements and Acceptance Criteria](docs/requirements_and_acceptance_criteria.md)
+- [Use-Case Diagram](docs/CinemaGo_Use_Case.png)
+- [ER Diagram](docs/er_diagram.png)
 - [Database Schema](docs/database_schema.md)
+- [Database Evidence](docs/database_evidence.txt)
+- [Film Details in Russian, English and Kazakh](docs/FILM_DETAILS_RU_EN_KZ.md)
 - [Permission Matrix](docs/permission_matrix.md)
 - [Acceptance Checklist](docs/acceptance_checklist.md)
 - [Exploratory Testing](docs/exploratory_testing.md)
@@ -197,8 +201,9 @@ python manage.py test accounts
 Run frontend tests:
 
 ```powershell
+python -m pip install pytest playwright
 python -m playwright install chromium
-pytest tests/test_frontend.py -q
+python -m pytest tests -q
 ```
 
 ### Recorded Test Results
@@ -234,8 +239,6 @@ The application is designed for classroom demonstration and is not intended for 
 AI tools were used to assist with software development, system analysis, documentation, debugging and automated testing.
 
 The team reviewed AI-generated suggestions, adapted them to the project requirements, corrected errors and verified functionality through manual and automated testing.
-
-Detailed information about AI tools, their purposes and verification is available in [AI_USAGE.md](AI_USAGE.md).
 
 ## Repository
 

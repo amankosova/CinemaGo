@@ -11,7 +11,7 @@
       <div class="movie-poster-wrap">
         <div class="poster-img">
         {% if movie.poster %}
-          <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+          <img src="{{ movie.poster.url }}" alt="{{ movie.title }}" loading="eager" fetchpriority="high">
         {% else %}
           <div class="no-poster">{{ movie.title|first }}</div>
         {% endif %}
@@ -34,7 +34,7 @@
         </div>
         {% if movie.director %}<p class="muted small"><strong>{% trans "Director" %}:</strong> {{ movie.director }}</p>{% endif %}
         {% if movie.main_cast %}<p class="muted small"><strong>{% trans "Cast" %}:</strong> {{ movie.main_cast }}</p>{% endif %}
-        {% if movie.country %}<p class="muted small"><strong>{% trans "Country" %}:</strong> {{ movie.country }}</p>{% endif %}
+        {% if movie.country %}<p class="muted small"><strong>{% trans "Country" %}:</strong> {{ movie.country_display }}</p>{% endif %}
         <p class="movie-desc">{{ movie.description }}</p>
       </div>
     </div>
@@ -46,7 +46,7 @@
           <strong>{{ movie.title }} — {% trans "Watch Trailer" %}</strong>
           <button type="button" class="cg-modal-close" data-dialog-close aria-label="{% trans 'Close' %}">×</button>
         </div>
-        <div class="cg-video-frame" data-youtube-id="{{ movie.trailer_video_id }}">
+        <div class="cg-video-frame" data-youtube-id="{{ movie.trailer_video_id }}" data-video-title="{% trans 'Movie trailer' %}">
           <p>{% trans "Loading trailer..." %}</p>
         </div>
         <p class="cg-modal-note">

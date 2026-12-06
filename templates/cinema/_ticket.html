@@ -1,4 +1,5 @@
 {% load i18n %}
+{% with ticket_id=ticket.pk|stringformat:"s" %}
 <article class="ticket {% if ticket.status == 'cancelled' %}is-cancelled{% elif ticket.showtime.is_past %}is-past{% endif %}">
   <div class="ticket-main">
     <h3>{{ ticket.showtime.movie.title }}</h3>
@@ -7,46 +8,66 @@
       <div>{{ ticket.showtime.starts_at|date:"j E, D" }}, {{ ticket.showtime.starts_at|date:"H:i" }}</div>
       <div>{{ ticket.price }} ₸</div>
     </div>
-    
-{% if ticket.status == 'refunded' %}
-  <span class="tag">
-    {% trans "Refunded" %}
-  </span>
-{% elif ticket.status == 'cancelled' %}
+
+    {% if ticket.status == 'refunded' %}
+      <span class="tag">{% trans "Refunded" %}</span>
+    {% elif ticket.status == 'cancelled' %}
       <span class="tag">{% trans "Cancelled" %}</span>
     {% elif ticket.showtime.is_past %}
       <span class="tag">{% trans "Watched" %}</span>
     {% elif ticket.reservation.status == 'paid' %}
-  <span class="tag ok">
-    {% trans "Paid" %}
-  </span>
-{% else %}
-  <span class="tag ok">{% trans "Booked" %}</span>
-{% endif %}
+      <div class="ticket-actions">
+        {% if ticket.status == 'booked' %}
+          {% trans "Refund this ticket? This is a demo refund." as refund_confirmation %}
+          <form method="post" action="{% url 'ticket_refund' ticket.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="ticket-refund"
+                    onclick="return confirm('{{ refund_confirmation|escapejs }}')">
+              {% trans "Refund ticket" %}
+            </button>
+          </form>
+        {% endif %}
+        <span class="tag ok">{% trans "Paid" %}</span>
+      </div>
+    {% else %}
+      <span class="tag ok">{% trans "Booked" %}</span>
+    {% endif %}
   </div>
   <div class="ticket-stub">
     <div class="muted small">{% trans "Seat" %}</div>
     <div class="seat-big">{{ ticket.seat.label }}</div>
     <div class="ticket-code">{{ ticket.code }}</div>
-    {% if ticket.status == 'booked' %}
-      <details class="ticket-qr-details">
-        <summary>{% trans "Show ticket QR" %}</summary>
-        <div class="ticket-qr-box">
-          <img src="{% url 'ticket_qr' ticket.pk %}" alt="{% trans 'Ticket QR' %}: {{ ticket.code }}" loading="lazy">
-          <p>{% trans "Demo QR for ticket verification" %}</p>
-        </div>
-      </details>
+    {% if ticket.status == 'booked' and ticket.reservation.status == 'paid' %}
+      <button type="button" class="ticket-open-qr" aria-haspopup="dialog"
+              aria-controls="ticket-qr-{{ ticket_id }}" data-ticket-qr-open="ticket-qr-{{ ticket_id }}">
+        {% trans "Show ticket QR" %}
+      </button>
     {% endif %}
   </div>
-
-{% if ticket.status == 'booked' and ticket.reservation.status == 'paid' and not ticket.showtime.is_past %}
-  {% trans "Refund this ticket? This is a demo refund." as refund_confirmation %}
-  <form method="post" action="{% url 'ticket_refund' ticket.pk %}">
-    {% csrf_token %}
-    <button type="submit" class="btn btn-outline"
-            onclick="return confirm('{{ refund_confirmation|escapejs }}')">
-      {% trans "Refund ticket" %}
-    </button>
-  </form>
-{% endif %}
 </article>
+
+{% if ticket.status == 'booked' and ticket.reservation.status == 'paid' %}
+  <dialog id="ticket-qr-{{ ticket_id }}" class="cg-modal cg-ticket-modal"
+          aria-labelledby="ticket-qr-title-{{ ticket_id }}">
+    <div class="cg-modal-header">
+      <strong id="ticket-qr-title-{{ ticket_id }}">{% trans "Ticket QR" %}</strong>
+      <button type="button" class="cg-modal-close" data-dialog-close autofocus
+              aria-label="{% trans 'Close' %}">×</button>
+    </div>
+    <div class="cg-ticket-details">
+      <h3>{{ ticket.showtime.movie.title }}</h3>
+      <dl class="cg-ticket-grid">
+        <div><dt>{% trans "Cinema" %}</dt><dd>{{ ticket.showtime.cinema.name }}</dd></div>
+        <div><dt>{% trans "Hall" %}</dt><dd>{{ ticket.showtime.hall.name }}</dd></div>
+        <div><dt>{% trans "Date" %}</dt><dd>{{ ticket.showtime.starts_at|date:"j E Y" }}</dd></div>
+        <div><dt>{% trans "Time" %}</dt><dd>{{ ticket.showtime.starts_at|date:"H:i" }}</dd></div>
+        <div><dt>{% trans "Seat" %}</dt><dd>{{ ticket.seat.label }}</dd></div>
+        <div><dt>{% trans "Payment status" %}</dt><dd>{% trans "Paid" %}</dd></div>
+        <div><dt>{% trans "Ticket reference" %}</dt><dd>{{ ticket.code }}</dd></div>
+      </dl>
+      <img class="cg-ticket-qr-image" src="{% url 'ticket_qr' ticket.pk %}"
+           alt="{% trans 'Ticket QR' %}: {{ ticket.code }}" loading="lazy">
+    </div>
+  </dialog>
+{% endif %}
+{% endwith %}

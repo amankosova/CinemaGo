@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from django.contrib.auth.models import User
+from django.core import signing
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone, translation
@@ -120,6 +121,28 @@ class BookingTests(TestCase):
         self.assertTrue(response.content.startswith(b'\x89PNG'))
         self.client.force_login(self.bob)
         self.assertEqual(self.client.get(reverse('ticket_qr',args=[ticket.pk])).status_code,404)
+
+    def test_booked_ticket_requires_paid_reservation_for_qr(self):
+        self.hold(self.alice, self.seats[0])
+        order = Reservation.objects.get()
+        self.pay(order)
+        ticket = Ticket.objects.get()
+        page_url = reverse('my_tickets')
+        image_url = reverse('ticket_qr', args=[ticket.pk])
+        verify_url = reverse('verify_ticket_qr')
+        token = signing.dumps({'pk': ticket.pk, 'code': ticket.code}, salt='cinemago-ticket-v1')
+        self.assertContains(self.client.get(page_url), image_url)
+        self.assertEqual(self.client.get(verify_url, {'token': token}).status_code, 200)
+
+        for reservation in (order, None):
+            with self.subTest(reservation=reservation):
+                order.status = 'cancelled'
+                order.save(update_fields=['status'])
+                ticket.reservation = reservation
+                ticket.save(update_fields=['reservation'])
+                self.assertNotContains(self.client.get(page_url), 'data-ticket-qr-open')
+                self.assertEqual(self.client.get(image_url).status_code, 404)
+                self.assertEqual(self.client.get(verify_url, {'token': token}).status_code, 404)
 
     def test_cancelled_ticket_qr_is_not_available(self):
         # QR becomes available only after payment, then unavailable after refund.
