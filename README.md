@@ -60,7 +60,7 @@ https://cinemago.pythonanywhere.com/
 | Component | Status | Description |
 |---|---|---|
 | 5+ functions | Implemented | Authentication, booking, payment, QR tickets, profile management and cancellation. |
-| Multi-language | Implemented with minor limitations | English, Russian and Kazakh. Some checkout texts require additional translation. |
+| Multi-language | Implemented with minor limitations | English, Russian and Kazakh. Consistent UI translation across English (EN), Russian (RU), and Kazakh (KK), including checkout, payment messages, reservation countdown, ticket statuses, and error notifications. |
 | Search | Implemented | Search by movie title and cinema name, genre and cinema filtering, and sorting. |
 | Admin panel | Implemented | Create, read, update and delete movies, cinemas, halls, genres and showtimes. |
 
