@@ -86,11 +86,54 @@ class BookingTests(TestCase):
         self.assertEqual(Ticket.objects.filter(status=Ticket.BOOKED).count(),2)
 
     def test_unpaid_hold_does_not_become_paid_after_timeout(self):
-        self.hold(self.alice,self.seats[0]);order=Reservation.objects.get()
-        order.expires_at=timezone.now()-timedelta(seconds=1);order.save()
-        self.pay(order);order.refresh_from_db()
-        self.assertEqual(order.status,'expired')
-        self.assertEqual(Ticket.objects.filter(status=Ticket.BOOKED).count(),0)
+        self.hold(self.alice, self.seats[0])
+        order = Reservation.objects.get()
+        ticket = Ticket.objects.get()
+
+        order.expires_at = timezone.now() - timedelta(seconds=1)
+        order.save(update_fields=['expires_at'])
+
+        self.pay(order)
+        order.refresh_from_db()
+        ticket.refresh_from_db()
+
+        self.assertEqual(order.status, 'expired')
+        self.assertEqual(ticket.status, Ticket.CANCELLED)
+        self.assertEqual(
+            Ticket.objects.filter(status=Ticket.BOOKED).count(), 0
+        )
+
+        self.hold(self.bob, self.seats[0])
+        self.assertEqual(
+            Ticket.objects.filter(status=Ticket.PENDING).count(), 1
+        )
+
+    def test_duplicate_payment_submission(self):
+        self.hold(self.alice, self.seats[0])
+        order = Reservation.objects.get()
+
+        self.pay(order, 'card')
+        order.refresh_from_db()
+
+        self.assertEqual(order.status, 'paid')
+        self.assertEqual(order.payment_method, 'card')
+
+        ticket = Ticket.objects.get()
+        self.assertEqual(ticket.status, Ticket.BOOKED)
+        original_code = ticket.code
+
+        for method in ['card', 'qr']:
+            with self.subTest(method=method):
+                self.pay(order, method)
+                order.refresh_from_db()
+                ticket.refresh_from_db()
+
+                self.assertEqual(order.status, 'paid')
+                self.assertEqual(order.payment_method, 'card')
+                self.assertEqual(ticket.status, Ticket.BOOKED)
+                self.assertEqual(ticket.code, original_code)
+                self.assertEqual(Reservation.objects.count(), 1)
+                self.assertEqual(Ticket.objects.count(), 1)
 
     def test_user_cannot_access_another_users_checkout(self):
         self.hold(self.alice,self.seats[0]);order=Reservation.objects.get()
@@ -131,6 +174,7 @@ class BookingTests(TestCase):
         image_url = reverse('ticket_qr', args=[ticket.pk])
         verify_url = reverse('verify_ticket_qr')
         token = signing.dumps({'pk': ticket.pk, 'code': ticket.code}, salt='cinemago-ticket-v1')
+        self.assertContains(self.client.get(page_url), image_url)
         self.assertContains(self.client.get(page_url), image_url)
         self.assertEqual(self.client.get(verify_url, {'token': token}).status_code, 200)
 
@@ -185,6 +229,7 @@ class CatalogueAndSeatScreenTests(TestCase):
     def test_genre_filter_and_sort(self):
         response = self.client.get(reverse("movie_list"), {"q":"Тест", "sort":"title_desc"})
         self.assertContains(response, "Тест")
+
 
 class HeaderAndLanguageTests(TestCase):
     def setUp(self):
@@ -246,4 +291,3 @@ class DurationSortAndFilterTests(TestCase):
         response = self.client.get(reverse('movie_list'))
         self.assertNotContains(response, '<select name="year">', html=False)
         self.assertContains(response, 'value="year_new"')
-
