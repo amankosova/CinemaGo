@@ -23,6 +23,44 @@
 CinemaGo is a web-based movie ticket booking system. It allows users to browse movies, search for films, select cinemas and showtimes, choose seats, and book tickets online.
 
 The system also provides user account management, demo payments, QR tickets, booking cancellation, and an administration panel.
+## Aim & Objectives
+
+### Aim
+Develop a responsive cinema booking system with search across two entity types, a 10-minute seat hold, demo payment and QR tickets, three interface languages (EN/RU/KZ), and protected CRUD for five catalogue entities.
+
+### Objectives
+1. **Accounts:** Enable users to register, log in, reset passwords, and manage or delete their profiles.
+2. **Search:** Provide accurate search across movies and cinemas with genre/cinema filtering and sorting.
+3. **Booking:** Allow users to select seats interactively, hold reservations for 10 minutes, complete demo payments, and receive verifiable QR tickets.
+4. **Localization:** Support seamless switching between English (EN), Russian (RU), and Kazakh (KK) across desktop and mobile layouts.
+5. **Administration:** Deliver a role-protected management panel (`/panel/`) with full CRUD operations for five catalogue entities (Movies, Genres, Cinemas, Halls, Showtimes).
+
+## Competitive Analysis
+
+Comparison of **CinemaGo** with three real cinema ticketing services operating in Kazakhstan (accessed 7 Dec 2026):
+
+| Criteria | CinemaGo | Ticketon (`ticketon.kz`) | Kinopark (`kinopark.kz`) | Kino.kz (`kino.kz`) |
+|---|---|---|---|---|
+| **Cinema coverage** | Multiple cinemas | Multiple cinemas | Own chain only | Multiple cinemas |
+| **Film catalogue** | Yes | Yes | Yes | Yes |
+| **Showtime data** | Demo / seed data | Real | Real | Real |
+| **Ticketing** | Simulated payment + 10-min seat hold + QR | Commercial | Commercial | Commercial |
+| **Languages** | EN / RU / KK | RU / KK / EN | RU / KK / EN | RU / KK |
+| **Project source** | Public GitHub (transparent educational project) | Proprietary | Proprietary | Proprietary |
+
+**Positioning:** A transparent, ad-free, educational booking system with a custom role-protected admin interface.
+
+## SWOT Analysis
+
+| Strengths | Weaknesses |
+|---|---|
+| • Full 3-language support (EN / RU / KK)<br>• Dual-entity search (movies & cinemas)<br>• 10-minute seat hold & QR ticket verification<br>• Clean responsive UI & custom `/panel/` admin | • Simulated demo payments instead of live bank acquiring<br>• Static demo showtime schedules<br>• Limited initial movie catalogue (15 seeded films) |
+
+| Opportunities | Threats |
+|---|---|
+| • Partnerships with local cinemas for live schedule APIs<br>• Integration with real payment gateways (e.g., Kaspi/Stripe)<br>• Native mobile app or Telegram mini-app wrapper | • High competition from established aggregators<br>• Concurrent booking race conditions on popular seats<br>• Brute-force or unauthorized admin access attempts |
+
+**Strategic Decision:** Prioritize reliable seat reservations (database uniqueness + expiration checks), strict role-based access control, environment-based secret configuration, and consistent 3-language localization before adding commercial payment integrations.
 
 ## Live Demo
 
@@ -111,6 +149,15 @@ py -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
+### 3.1. Configure environment variables
+
+Copy `.env.example` to `.env` (or rely on the automatic in-memory fallback key for local development):
+
+```powershell
+copy .env.example .env
+```
+
+
 ### 4. Apply database migrations
 
 ```powershell
@@ -156,6 +203,8 @@ Open the application:
 - `posters/` — movie poster assets.
 - `docs/` — project documentation.
 - `tests/` — automated tests.
+- `.env.example` — environment variables template.
+- `AI_USAGE.md` — disclosure of AI tools and human verification workflow.
 - `requirements.txt` — Python dependencies.
 - `manage.py` — Django management commands.
 

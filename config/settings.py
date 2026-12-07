@@ -1,13 +1,16 @@
 import os
-
 from pathlib import Path
+from django.core.management.utils import get_random_secret_key
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-cinemago-change-before-deployment")
-DEBUG = True
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".trycloudflare.com", ".pythonanywhere.com"]
-CSRF_TRUSTED_ORIGINS = ["https://*.trycloudflare.com", "https://*.pythonanywhere.com"]
 
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or get_random_secret_key()
+DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() in ("true", "1", "yes")
+ALLOWED_HOSTS = os.environ.get(
+    "DJANGO_ALLOWED_HOSTS",
+    "localhost,127.0.0.1,.trycloudflare.com,.pythonanywhere.com",
+).split(",")
+CSRF_TRUSTED_ORIGINS = ["https://*.trycloudflare.com", "https://*.pythonanywhere.com"]
 
 INSTALLED_APPS = [
     "django.contrib.auth",
