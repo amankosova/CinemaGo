@@ -4,7 +4,7 @@
 ## Project Information
 
 - **Lecture:** Tuesday, 17:00–20:00
-- **Group:** 2 — Ticket Booking System
+- **Group:** Ticket Booking System
 - **Team number:** 4
 - **Project name:** CinemaGo
 
