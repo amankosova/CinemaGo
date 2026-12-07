@@ -54,11 +54,11 @@ Comparison of **CinemaGo** with three real cinema ticketing services operating i
 
 | Strengths | Weaknesses |
 |---|---|
-| • Full 3-language support (EN / RU / KK)<br>• Dual-entity search (movies & cinemas)<br>• 10-minute seat hold & QR ticket verification<br>• Clean responsive UI & custom `/panel/` admin | • Simulated demo payments instead of live bank acquiring<br>• Static demo showtime schedules<br>• Limited initial movie catalogue (15 seeded films) |
+| • Full 3-language support (EN / RU / KK)<br>• Dual-entity search (movies & cinemas)<br>• 10-minute seat hold & QR ticket verification<br>• Clean responsive UI & custom `/panel/` admin<br>• Concurrency-safe seat reservation validated by automated tests | • Simulated demo payments instead of live bank acquiring<br>• Static demo showtime schedules<br>• Limited initial movie catalogue (15 seeded films) |
 
 | Opportunities | Threats |
 |---|---|
-| • Partnerships with local cinemas for live schedule APIs<br>• Integration with real payment gateways (e.g., Kaspi/Stripe)<br>• Native mobile app or Telegram mini-app wrapper | • High competition from established aggregators<br>• Concurrent booking race conditions on popular seats<br>• Brute-force or unauthorized admin access attempts |
+| • Partnerships with local cinemas for live schedule APIs<br>• Integration with real payment gateways (e.g., Kaspi/Stripe)<br>• Native mobile app or Telegram mini-app wrapper | • High competition from established aggregators<br>• Brute-force or unauthorized admin access attempts |
 
 **Strategic Decision:** Prioritize reliable seat reservations (database uniqueness + expiration checks), strict role-based access control, environment-based secret configuration, and consistent 3-language localization before adding commercial payment integrations.
 

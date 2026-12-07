@@ -40,3 +40,6 @@ Desktop.ini
 /media/
 /playwright-report/
 /test-results/
+
+.secret_key
+.env
